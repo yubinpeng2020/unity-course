@@ -421,6 +421,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -522,19 +526,19 @@ function copyImgName(btn){
 <div class="ok-box">网格决定&quot;形状&quot;，材质决定&quot;皮肤&quot;，天空盒决定&quot;环境&quot;。学完本节，就能用免费资源网站美化和装饰自己的场景。</div>
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>渲染模式</h1>
+<h1>渲染模式</h1><div class="lead-line">着色、线框、着色线框，三种看模型的方式</div>
 <div class="card"><p>场景视图（Scene）左上角下拉框，控制场景的显示方式：</p></div><img src="images/课件7/渲染模式下拉框.png" alt="渲染模式下拉框" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><p><strong>着色（Shaded）</strong>：正常实体显示，能看到材质颜色与光影</p></div><img src="images/课件7/shaded着色.png" alt="Shaded 着色模式" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><p><strong>线框（Wireframe）</strong>：只显示网格线框，看物体结构</p></div><img src="images/课件7/wireframe线框.png" alt="Wireframe 线框模式" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><p><strong>着色线框（Shaded Wireframe）</strong>：实体 + 线框叠加</p></div><img src="images/课件7/shaded_wireframe着色线框.png" alt="Shaded Wireframe 着色线框模式" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="ok-box"><span class="eico">💡</span> 想看清楚一个复杂模型的&quot;骨架&quot;时，切到 Wireframe 最直观。</div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>网格（Mesh）</h1>
+<h1>网格（Mesh）</h1><div class="lead-line">模型的形状由顶点和法向决定，也就是网格</div>
 <div class="card"><p><strong>网格（Mesh）</strong> 是 3D 物体的&quot;形状骨架&quot;，由两部分定义：</p></div><div class="card"><ul><li><strong>顶点坐标（Vertices）</strong>：空间中一个个点，连成三角面</li><li><strong>面的法向（Normals）</strong>：每个面朝哪，决定光照从哪边亮</li></ul></div><div class="contest-row"><img src="images/课件7/立方体网格.png" alt="立方体网格" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件7/球体网格.png" alt="球体网格" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><p>网格的<strong>精细程度</strong>由顶点数 / 三角面数决定：</p><ul><li><strong>面数越少</strong>：模型越&quot;棱角分明&quot;，性能开销小（如立方体只有 6 个面）</li><li><strong>面数越多</strong>：模型越光滑圆润，但更耗性能（如球体由大量三角面拼成）</li></ul></div><div class="card"><h3>为什么都用三角形？</h3><ul><li>三角形是<strong>平面</strong>，三个点永远共面，不会&quot;扭曲&quot;</li><li>四边形可能弯曲变形（四个点不在同一平面），游戏引擎无法渲染</li></ul></div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 为什么同一个球，有的亮有的暗？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))"><p>法向 = 每个面的&quot;朝向箭头&quot;。光线从上方照下来时：</p><ul><li><strong>法向正确</strong>：朝上的面迎光→亮，朝下的面背光→暗，看起来正常</li><li><strong>法向反了</strong>：朝上的箭头被翻转朝下→引擎认为它背光→该亮的面变暗，整个模型&quot;发黑&quot;</li></ul><p>常见原因：从建模软件导出时法向被翻转、手动编辑网格误操作。Unity 里可用 <code>Recalculate Normals</code> 重新计算修复。</p></div></div><div class="card"><h3>网格在哪看？</h3><p>选中 3D 物体后，检查器（Inspector）里有两个配套组件：</p></div><img src="images/课件7/立方体网格信息.png" alt="立方体网格信息" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><ul><li><strong>Mesh Filter</strong>（网格过滤器）：持有&quot;用哪个 Mesh&quot;的引用 &mdash; 决定<strong>形状</strong></li><li><strong>Mesh Renderer</strong>（网格渲染器）：决定&quot;怎么画出来&quot;（<span style="color:#FFB020">材质</span>、阴影、光照）&mdash; 决定<strong>外观</strong></li></ul></div><div class="card"><p>少了 Filter 不知道画什么形状，少了 Renderer 画不出来。<strong>Filter 给形状，Renderer 给皮肤。</strong></p></div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ Mesh 和 Material 是什么关系？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">Mesh 是&quot;骨架&quot;（形状），Material 是&quot;皮肤&quot;（颜色 / 光影）。同一个立方体 Mesh，换上不同材质就能变成木头、金属、玻璃。</div></div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>材质（Material）</h1>
+<h1>材质（Material）</h1><div class="lead-line">建材质、换材质，调颜色、金属度与光滑度</div>
 <div class="card"><p><strong>材质（Material）</strong> 决定物体表面的&quot;光学特性&quot;：</p><ul><li>颜色、金属 / 非金属、光滑 / 粗糙、透明 / 半透明 / 不透明、凹凸……</li></ul></div><div class="card"><h3>更换材质</h3><p>游戏对象的材质可以替换。选中材质时会有阴影效果，点击右下角的 <strong>选择材质</strong> 按钮弹出&quot;选择材质&quot;窗口。</p></div><div class="card"><h3>添加材质</h3><ul><li>资源放置在 <code>Assets</code> 文件夹内</li><li>在项目（Project）窗口<strong>创建新文件夹</strong>（如 <code>Materials</code>）归类</li><li>右键 <code>创建（Create）</code> → <code>材质（Material）</code> 新建一个材质</li><li>命名（如 <code>black</code>）</li></ul></div><img src="images/课件7/场景窗口 - 添加资源 - 材质.gif" alt="创建材质资源" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>修改 / 选用材质</h3><ul><li>材质<strong>拖拽到物体上</strong>即使用</li><li><strong>反射率（Albedo）</strong> 就是材质的&quot;基础颜色&quot;，点开色板就能改</li><li>点击选择材质，即可查看其属性并设置</li></ul></div><img src="images/课件7/场景窗口 - 材质 - 设置.gif" alt="设置材质" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>游戏对象材质可直接拖拽切换</h3><p>游戏对象材质可<strong>直接拖拽切换</strong>。</p></div><img src="images/课件7/场景窗口 - 材质 - 修改.gif" alt="拖拽更换材质" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>多个自定义材质拖拽切换</h3><p>有多个自定义材质，都可直接拖拽到游戏对象上切换。</p></div><img src="images/课件7/场景窗口 - 材质 - 切换.gif" alt="切换材质" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>精准设置</h3><ul><li>场景中多个游戏对象时，直接拖拽材质到检查器（Inspector）的<strong>材质框</strong>最为精准，不会误伤别的物体</li><li>点击右下角的 <strong>选择材质</strong> 按钮弹出窗口，也可看到创建的材质</li></ul></div><img src="images/课件7/场景窗口 - 材质 - 精准切换.gif" alt="精准切换" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="ok-box"><span class="eico">💡</span> 颜色用 Albedo 调；要更真实就调光滑度（Smoothness）和金属度（Metallic）。</div>
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>Shader 着色器</h1>
+<h1>Shader 着色器</h1><div class="lead-line">Shader 决定怎么画，材质是它填好的一份配方</div>
 <div class="card"><h3>什么是着色器（Shader）？</h3><img src="images/课件7/shader_intro.png" alt="着色器（Shader）概念图" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><p><strong>着色器（Shader）</strong>是决定&quot;怎么把表面画出来&quot;的程序——它定义了 <strong>材质（Material）</strong>背后使用什么属性来计算光照、颜色和纹理。</p><p>换个理解方式：</p><ul><li><strong>Shader</strong> = 一套&quot;属性模板&quot;（决定面板上有哪些参数可调）</li><li><strong>Material</strong> = Shader + 你填入的具体参数值（颜色、贴图、数值）</li><li>同一个 Shader 配不同参数 = 不同材质（如同一个 Standard，一个做木头、一个做金属）</li><li><strong>换 Shader = 换一套完全不同的属性面板</strong></li></ul></div>
 <div class="card"><h3>Unity 常用内置 Shader</h3><p>在材质检查器（Inspector）面板顶部点击 Shader 下拉框，可以看到 Unity 内置的所有着色器。下面重点讲两个最常用的：<strong>Standard</strong> 和 <strong>Skybox/Procedural</strong>。</p></div>
 <div class="card" style="display:flex;gap:16px;align-items:flex-start;"><div style="flex:1;"><h3>⭐ Standard Shader</h3><p>标准着色器（Standard）是 Unity 默认的基于物理渲染（PBR）的着色器，能模拟石头、木头、玻璃、塑料、金属等几乎所有真实材质。</p></div><img src="images/课件7/standard_shader_panel.png" alt="Standard Shader 属性面板" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;width:45%;flex-shrink:0;" onerror="imgMissing(this)"></div>
@@ -572,7 +576,7 @@ function copyImgName(btn){
 <div class="card"><h3>其他内置 Shader</h3><table><tr><th>Shader</th><th>用途</th><th>特有属性</th></tr><tr><td>Skybox/6 Sided</td><td>六面贴图天空盒</td><td>6 张方向纹理</td></tr><tr><td>Skybox/Cubemap</td><td>立方体贴图天空盒</td><td>1 张立方体贴图</td></tr><tr><td><strong>Unlit</strong></td><td>不受光照影响，纯色或贴图（UI 底图、自发光物）</td><td>纹理、颜色</td></tr><tr><td>UI/Default</td><td>UGUI 元素专用</td><td>颜色、Sprite</td></tr><tr><td>Particles/Standard</td><td>粒子系统专用</td><td>粒子各项属性</td></tr></table><div class="contest-row"><img src="images/课件7/shader_slide24_1.png" alt="Shader 下拉菜单" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 </div></div>
 <div class="slide" data-page="7"><div class="slide-inner markable">
-<h1>天空盒 SkyBox</h1>
+<h1>天空盒 SkyBox</h1><div class="lead-line">先做程序化天空盒，再换成 HDRI 真实天空</div>
 <div class="card"><h3>什么是天空盒材质</h3><p>天空盒（Skybox）是罩在场景外面的<strong>背景球</strong>，决定了场景的天空背景。</p><p>我们在<strong>课件4「天空盒 SkyBox」</strong>已经讲过天空盒的基础内容（默认天空盒、如何查看），本页接着做实操。Unity 提供多种天空盒 Shader，最常用的是 <strong>程序化天空盒（Skybox/Procedural）</strong>：<strong>不依赖贴图</strong>，通过调节参数就能直接生成天空效果。</p><ul><li><strong>程序化（Procedural）</strong>：创建新项目时，场景默认的天空盒就是它——不依赖贴图，用参数直接生成天空（本页实操一）</li><li><strong>纹理化（Textured）</strong>：用真实图片（如 HDRI 全景图）做天空背景（本页实操二）</li></ul></div>
 <img src="images/课件7/基础天空盒.gif" alt="基础场景的天空盒" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <h3>课堂实操一：创建程序化天空盒（Procedural）</h3>
@@ -604,7 +608,7 @@ function copyImgName(btn){
 <img src="images/课件7/实操8HDRI最终效果.png" alt="HDRI 天空盒最终效果" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 </div></div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
-<h1>作业 — 下载免费资源美化场景</h1>
+<h1>作业 — 下载免费资源美化场景</h1><div class="lead-line">用 Poly Haven 的免费贴图和 HDRI 美化自己的场景</div>
 <div class="ok-box"><span class="eico">📌</span> 本次作业用免费资源网站 <strong>Poly Haven</strong> 下载贴图和 HDRI，美化自己的场景：作业一给基础模型贴图，作业二给天空盒换真实天空。</div>
 <div class="card"><h3>Poly Haven 免费资源网站</h3><p>打开浏览器访问 <a href="https://polyhaven.com" target="_blank">https://polyhaven.com</a>，这是一个完全免费（CC0）的 3D 资源网站，可以下载<strong>贴图（Textures）</strong>、<strong>HDRI</strong> 和<strong>模型（Models）</strong>。</p></div>
 <img src="images/课件7/作业0访问网站.png" alt="访问 Poly Haven 网站" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">

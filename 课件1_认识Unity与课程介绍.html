@@ -399,6 +399,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
   border:1px solid var(--border);background:var(--bg-card);color:var(--text);transition:border-color .15s,color .15s}
 .img-missing button:hover{border-color:var(--accent);color:var(--accent)}
 .img-missing .im-dir{width:100%;font-size:11.5px;opacity:.75;margin-top:2px}
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -500,7 +504,7 @@ function copyImgName(btn){
     </div>
 </div>
 <div class="slide" data-page="2"><div class="slide-inner markable">
-<h1>教师介绍</h1>
+<h1>教师介绍</h1><div class="lead-line">主讲老师、教育背景与联系方式</div>
 <div class="teacher-id">
   <div class="teacher-avatar"><img src="images/课件1/panda.jpg" alt="彭堉斌" onerror="imgMissing(this)"></div>
   <div>
@@ -516,39 +520,39 @@ function copyImgName(btn){
 
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>计算机实验室学生守则（一至五）</h1>
+<h1>计算机实验室学生守则（一至五）</h1><div class="lead-line">实验室的出入规矩和上机纪律，务必先记牢</div>
 <div class="card"><h3>🚪 出入规范</h3><p>一、学生课内上机，必须按照机房上机安排表指定机房和机器；非课内上机时间，未经允许不得擅自进入机房使用机器。</p><p>二、学生上机应衣着整洁，佩带胸卡，严禁仅穿背心、短裤、拖鞋进入机房。不得迟到、早退。除与学习内容相关的教材资料外，其它物品未经许可不准带入实验室。</p><p>三、进入实验室应在门外脱鞋，不穿鞋入室，把自带鞋放于鞋架上；离开实验室时，应在实验室门外穿鞋。保持实验室整洁美观。</p></div><div class="card"><h3>💻 上机纪律</h3><p>四、服从管理人员及指导老师的安排，按编定座位上机，未经同意不准调换座位。因机器故障需要调换位置者，应由指导老师或实验室管理人员安排。</p><p>五、爱护公物。使用光驱、键盘、鼠标器等设备应轻按、轻放、轻敲。上机过程中，若设备出现故障应立即报告指导老师或实验室管理人员，以便及时维修。</p></div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>计算机实验室学生守则（六至十）</h1>
+<h1>计算机实验室学生守则（六至十）</h1><div class="lead-line">继续讲行为准则、环境卫生与安全处罚</div>
 <div class="card"><h3>🛡️ 行为准则</h3><p>六、按照教学内容进行操作。严格遵守机房设备操作规程。上机时不准玩游戏、上网聊天等进行与教学内容无关的操作。上机时不准观看、传播、拷贝和制作淫秽、反动、迷信等不健康内容。上机时不准编制、运行和使用危害计算机系统和其它用户安全的程序、命令；不准更改CMOS口令和用户帐号口令；不准安装与教学内容无关的软件和内容；不准私自改变系统的软硬件设置等进行破坏性操作。对违反者造成的法律和教学事故的，将追究其责任；造成设备损坏的按价赔偿并严肃处理。</p></div><div class="card"><h3>🧹 环境卫生</h3><p>七、保持实验室安静整洁。不得喧闹、嬉戏；不得乱丢纸屑杂物、吐痰；不得吸烟、吃零食，将水、饮料带入实验室；不得在设备、桌椅、墙壁上涂写。上机结束应关闭计算机设备电源；把桌面收拾干净，把设备椅子摆放整齐；把面巾纸草稿纸等杂物丢进字纸篓。</p></div><div class="card"><h3>⚠️ 安全与处罚</h3><p>八、不得自行关闭或调节监控设备、空调设备和稳压电源；不得拆卸任何设备；一切学院财产未经同意，不准擅自拿出实验室。</p><p>九、应急安全门用于紧急情况，如火灾、自然灾害等，其它时候不得开启使用。</p><p>十、违反上述规定者，视其情节轻重，给予批评教育、警告、取消上机资格，直至交学院有关部门处理。以上《守则》希望大家共同遵守。</p></div>
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>课程考核与要求</h1>
+<h1>课程考核与要求</h1><div class="lead-line">考勤、课堂作业、期末大作业，三样合起来算成绩</div>
 <div class="card"><table><tr><th>项目</th><th>方式</th><th>说明</th></tr><tr><td>📋 考勤</td><td>学习通签到打卡</td><td>按时到课，不迟到早退</td></tr><tr><td>✍️ 课堂作业</td><td>课件上发布题目，当堂完成</td><td>每题当场验收，累计计分</td></tr><tr><td>🏗️ 期末大作业</td><td>学期末 2~3 周独立/组队完成</td><td>最后一周答辩</td></tr></table></div><div class="ok-box">三项分数合计为课程最终成绩（占比另行通知）</div><div class="card"><h3>📏 课堂纪律</h3><ul><li>练习当堂完成，不懂当场问</li><li>作业当场演示验收</li></ul></div><div class="card"><h3>🤖 AI 使用边界</h3><ul><li>允许参考 AI，但遵循四步法（下次课详述）</li><li>能向老师讲清楚 = 合格</li><li>讲不清楚 = 没学会，不算完成</li></ul></div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ AI 写出来的代码算不算我的作业？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">算&quot;参考材料&quot;，必须能讲清楚每一行才算通过。只复制不理解的代码 = 无效。</div></div>
 </div></div>
 <div class="slide" data-page="7"><div class="slide-inner markable">
-<h1>教材与学习资源</h1>
+<h1>教材与学习资源</h1><div class="lead-line">这门课用的教材和可以自己去看的在线资源</div>
 <div class="card side-card"><div class="side-body"><h3>📚 教材信息</h3><ul><li>教材：《Unity 3D 游戏开发案例教程（第2版）》（胡垂立 主编，中国铁道出版社）</li><li>教材链接：<a href="https://www.51eds.com/tdjy/tMaterial/searchTeachingMaterialDetail.action?teachingMaterialId=7851" target="_blank" rel="noopener">https://www.51eds.com/tdjy/tMaterial/searchTeachingMaterialDetail.action?teachingMaterialId=7851</a></li><li>涵盖：游戏概述、C# 程序语言基础、Unity 3D 游戏开发基础、基础案例、综合案例</li></ul></div><img src="images/课件1/p6_2.png" alt="教材" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><h3>🌐 在线资源</h3></div><div class="card"><table><tr><th>资源</th><th>网址</th><th>用途</th></tr><tr><td>Unity 官网</td><td><a href="https://unity.cn/" target="_blank" rel="noopener">https://unity.cn/</a></td><td>注册、社区、资讯</td></tr><tr><td>Unity 中文学习课堂</td><td><a href="https://learn.u3d.cn/" target="_blank" rel="noopener">https://learn.u3d.cn/</a></td><td>官方中文系统教程（入门→进阶）</td></tr><tr><td>Unity 中文文档</td><td><a href="https://docs.unity.cn/cn/current/Manual/UnityManual.html" target="_blank" rel="noopener">https://docs.unity.cn/cn/current/Manual/UnityManual.html</a></td><td>API / 手册中文查阅</td></tr><tr><td>Unity 中国资源商店</td><td><a href="https://assetstore.u3d.cn/" target="_blank" rel="noopener">https://assetstore.u3d.cn/</a></td><td>素材、插件、Demo 下载</td></tr><tr><td>Unity Hub 安装包（Windows 64 位）</td><td><a href="https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup-x64.exe" target="_blank" rel="noopener">https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup-x64.exe</a></td><td>Unity 官方启动器，安装与管理 Unity 编辑器版本</td></tr><tr><td>Unity 引擎下载</td><td><a href="https://unity.cn/tuanjie/releases" target="_blank" rel="noopener">https://unity.cn/tuanjie/releases</a></td><td>Unity / 团结引擎编辑器下载</td></tr></table></div><div class="ok-box"><span class="eico">💡</span> 课后遇到不会的操作，先查 Unity 中文文档，再问 AI，最后问老师——这是最高效的学习路径。</div>
 </div></div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
-<h1>课程项目预览</h1>
+<h1>课程项目预览</h1><div class="lead-line">一学期要做出的两个游戏：先小球吃食物，再做到 FPS</div>
 <div class="ok-box"><span class="eico">🎮</span> 本课程将从零开始，带你完成 <strong>2 个递进游戏项目</strong>，最终做出一个完整的 FPS 游戏。</div><div class="card side-card"><div class="side-body"><h3>① 小球吃食物</h3></div><img src="images/课件1/p7_3.gif" alt="小球吃食物" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="ok-box">入门项目：物体移动 + 碰撞检测 + 计分系统</div><div class="card side-card"><div class="side-body"><h3>② 第一人称射击（FPS）</h3></div><img src="images/课件1/p9_5.gif" alt="第一人称射击" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="ok-box">综合项目：移动射击 + AI 敌人 + 血条 + 死亡 + 打包发布 —— <strong>本课程核心，课堂上逐步教学，完成即可作为最终大作业成品</strong></div>
 </div></div>
 <div class="slide" data-page="9"><div class="slide-inner markable">
-<h1>什么是游戏</h1>
+<h1>什么是游戏</h1><div class="lead-line">游戏到底是什么：定义、五个共性、四个要素</div>
 <div class="ok-box">约翰·赫伊津哈《游戏的人》（1938年）：游戏是&quot;没有明确意图、纯粹以娱乐为目的的所有活动&quot;。</div><div class="card"><p><strong>游戏的本质</strong>：以自愿自由为前提、以快乐自足为目的、具有规则的行为活动。</p></div><div class="card"><h3>🎯 游戏五共性（沃尔夫冈·克雷默）</h3></div><div class="card"><table><tr><th>共性</th><th>含义</th><th>例子</th></tr><tr><td>🤝 共同经验</td><td>玩家对规则的集体认知</td><td>象棋的&quot;楚河汉界&quot;</td></tr><tr><td>⚖️ 平等</td><td>规则对所有参与者一致约束</td><td>篮球的&quot;走步违例&quot;</td></tr><tr><td>🕊️ 自由</td><td>玩家自主决定是否参与</td><td>积木随时可停</td></tr><tr><td>🧠 主动参与</td><td>以主观意愿投入思考</td><td>《我的世界》自由建造</td></tr><tr><td>🌍 游戏世界</td><td>独立于现实的规则体系</td><td>游戏内的货币/逻辑</td></tr></table></div><div class="card"><h3>📋 游戏四要素</h3><ul><li><strong>道具与规则</strong>：物质载体与行为约束（《塞尔达》大师之剑对盖侬特效）</li><li><strong>目标</strong>：驱动玩家行为（《刺客信条》同步率）</li><li><strong>进程变化性</strong>：对抗确定性的随机设计（《炉石传说》随机卡牌）</li><li><strong>竞争性</strong>：胜负机制的情感激励（《王者荣耀》推塔胜利）</li></ul></div>
 </div></div>
 <div class="slide" data-page="10"><div class="slide-inner markable">
-<h1>电子游戏特征与发展史</h1>
+<h1>电子游戏特征与发展史</h1><div class="lead-line">电子游戏的五个特征和它走过的四个时代</div>
 <div class="card"><h3>🔥 五特征</h3></div><div class="card"><table><tr><th>特征</th><th>说明</th></tr><tr><td>🎭 文化性</td><td>《王者荣耀》的世界观构建</td></tr><tr><td>🥽 拟态性</td><td>VR 游戏对现实的模拟</td></tr><tr><td>🎮 娱乐性</td><td>核心功能</td></tr><tr><td>💰 商业性</td><td>付费模式、IP 衍生</td></tr><tr><td>🔬 科技性</td><td>引擎技术、硬件驱动</td></tr></table></div><div class="card"><h3>📅 发展四时代</h3></div><div class="card"><table><tr><th>时代</th><th>时间</th><th>代表作</th></tr><tr><td>💡 启蒙时代</td><td>1950s-1970s</td><td><img src="images/games/era1.png" alt="图" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror='this.style.display="none"'> Tennis for Two、Space War</td></tr><tr><td>🍄 任天堂时代</td><td>1980s-1990s</td><td><img src="images/games/era2.png" alt="图" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror='this.style.display="none"'> 超级马里奥、塞尔达传说</td></tr><tr><td>🕹️ 3D 游戏时代</td><td>1990s-2010s</td><td><img src="images/games/era3.png" alt="图" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror='this.style.display="none"'> 古墓丽影、超级马里奥 64、光环</td></tr><tr><td>📱 手机/VR 时代</td><td>2010s-</td><td><img src="images/games/era4.png" alt="图" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror='this.style.display="none"'> 王者荣耀、Pokemon GO、Oculus Quest</td></tr></table></div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 这些老游戏跟学 Unity 有什么关系？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">了解游戏发展史，才能理解 Unity 为什么能成为主流引擎——它解决了从 2D 到 3D、从单平台到跨平台的核心问题。</div></div>
 </div></div>
 <div class="slide" data-page="11"><div class="slide-inner markable">
-<h1>电子游戏分类</h1>
+<h1>电子游戏分类</h1><div class="lead-line">按玩法给游戏分类，看每一类背后用到引擎的什么能力</div>
 <div class="ok-box">你们对游戏都不陌生，但&quot;游戏是怎么被造出来的&quot;才是本课要回答的问题。先看看你玩过的游戏都属于哪些类型——<strong>每一类，背后都对应引擎的一组核心能力</strong>。</div><div class="card"><h3>🎮 按玩法核心分类</h3></div><div class="card"><table><tr><th>类型</th><th>说明</th><th>代表游戏</th><th>对引擎能力的侧重</th></tr><tr><td>🗡️ RPG 角色扮演</td><td>剧情推进 + 角色成长</td><td>原神、崩坏：星穹铁道</td><td>动画、资源管理、剧情系统</td></tr><tr><td>⚔️ ACT 动作</td><td>操作手感与战斗反馈</td><td>永劫无间、黑神话：悟空</td><td>物理、动画、打击感</td></tr><tr><td>🏎️ 竞速 RAC</td><td>速度感与车辆操控</td><td>极品飞车、QQ飞车</td><td>物理、渲染</td></tr><tr><td>🏗️ 模拟 SIM</td><td>拟真经营 / 生活</td><td>模拟城市、动物森友会</td><td>逻辑、AI</td></tr><tr><td>🧩 冒险 AVG</td><td>解谜与叙事</td><td>塞尔达传说、原神</td><td>关卡、交互</td></tr><tr><td>🏀 体育竞技 SPG</td><td>体育规则对抗</td><td>FIFA、和平精英</td><td>物理、动画</td></tr></table></div><div class="card"><h3>🔗 游戏类型 ↔ 引擎能力</h3><ul><li><strong>RPG</strong> 需要动画系统 + 资源管理 → Unity 的 Animator、Addressables</li><li><strong>ACT</strong> 需要物理系统 + 动画 → Unity 的 Rigidbody、物理材质</li><li><strong>竞速 / 体育</strong> 需要刚体物理 + 渲染 → Unity 的 WheelCollider、URP/HDRP</li><li><strong>模拟 / 冒险</strong> 需要逻辑 + 交互 → Unity 的 C# 脚本、UI 系统</li></ul></div><div class="ok-box"><span class="eico">💡</span> 不管什么类型，背后都跑在同一套引擎能力上——<strong>渲染、物理、动画、交互</strong>。你学的 Unity，就是造这些游戏的&quot;工厂&quot;。下一节我们就看这台&quot;工厂&quot;到底是什么。</div>
 </div></div>
 <div class="slide" data-page="12"><div class="slide-inner markable">
-<h1>什么是游戏引擎</h1>
+<h1>什么是游戏引擎</h1><div class="lead-line">引擎就是游戏的心脏，它负责哪五大块</div>
 <div class="ok-box">&quot;引擎&quot;（engine）最早出现在汽车领域，是汽车的动力来源，好比心脏，决定着汽车的性能和稳定性。计算机游戏也是如此——玩家体验到的剧情、关卡、美工、音乐、操作等内容，都由游戏引擎直接控制。</div><div class="engine-flow">
 <svg viewBox="0 0 760 300" width="100%" style="max-width:720px;margin:8px auto;display:block" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -645,7 +649,7 @@ function copyImgName(btn){
 </div><div class="card"><h3>⚙️ 游戏引擎的五大功能</h3></div><div class="card"><table><tr><th>功能</th><th>说明</th><th>例子</th></tr><tr><td>💡 光影效果</td><td>实时光追</td><td>《赛博朋克 2077》</td></tr><tr><td>🏃 动画系统</td><td>动作捕捉</td><td>《最后生还者》</td></tr><tr><td>🎯 物理系统</td><td>刚体模拟</td><td>Havok 引擎</td></tr><tr><td>🖥️ 渲染管线</td><td>画面输出</td><td>Unity URP/HDRP</td></tr><tr><td>🎮 人机交互</td><td>输入响应</td><td>按键映射、触屏反馈</td></tr></table></div><img src="images/课件1/engine_showcase.png" alt="游戏引擎实机画面示例" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>🏆 常见游戏引擎</h3></div><div class="card"><table><tr><th>引擎</th><th>语言</th><th>特点</th><th>代表作</th></tr><tr><td><strong>Unity</strong></td><td><strong>C#</strong></td><td>跨平台、易上手</td><td>王者荣耀、原神、永劫无间</td></tr><tr><td>Unreal Engine</td><td>C++</td><td>顶级图形渲染</td><td>黑神话：悟空、和平精英</td></tr><tr><td>CryEngine</td><td>C++</td><td>开放世界</td><td>孤岛危机</td></tr><tr><td>Cocos2d-x</td><td>C++</td><td>轻量 2D 手游</td><td>—</td></tr><tr><td>Godot</td><td>GDScript</td><td>开源免费</td><td>—</td></tr></table></div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 游戏引擎这么全能，还需要程序员吗？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">需要。引擎是工具，不是设计师。引擎提供&quot;能力&quot;，程序员决定&quot;做什么、怎么做&quot;。就像有了电饭锅，你还得知道放多少米、多少水。</div></div>
 </div></div>
 <div class="slide" data-page="13"><div class="slide-inner markable">
-<h1>Unity3D 互动引擎</h1>
+<h1>Unity3D 互动引擎</h1><div class="lead-line">Unity 是什么、强在哪，以及它和 C# 的关系</div>
 <div class="card"><h3>🎯 Unity 是什么</h3><p>Unity3D 是一款功能强大的游戏开发工具和互动内容创作平台。</p></div><a href="https://unity.cn/" target="_blank" rel="noopener"><img src="images/课件1/unity_logo.svg" alt="Unity 官网图标" class="card-img" style="cursor:pointer" onclick="zoomQR(this)" onerror="imgMissing(this)"></a><img src="images/课件1/unity_editor_ui.png" alt="Unity 编辑器操作界面" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>✨ 四大特点</h3><ol><li><strong>完整的游戏功能</strong>：从建模到发布一站式</li><li><strong>强大的编辑器</strong>：可视化编辑 + 丰富的第三方插件</li><li><strong>简洁的 SDK</strong>：C# 接口友好，学习曲线平缓</li><li><strong>跨平台发布</strong>：Windows、Mac、Linux、Android、iOS、WebGL……</li></ol></div><img src="images/课件1/cross_platform_avalonia.svg" alt="跨平台与 Avalonia 展示" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>这些大作都是 Unity 开发的：</h3></div><div class="contest-row"><img src="images/games/wzry.png" alt="王者荣耀" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/games/yuanshen.png" alt="原神" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/games/yjwj.png" alt="永劫无间" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><h3>🔗 Unity 与 C# 的关系</h3></div><div class="ok-box"><span class="eico">🎮</span> Unity 管场景和渲染，C# 管逻辑和行为。</div><div class="card"><table><tr><th>Unity 负责</th><th>C# 负责</th></tr><tr><td>🏗️ 场景搭建</td><td>🏃 角色移动</td></tr><tr><td>🎯 物理引擎</td><td>🔫 射击逻辑</td></tr><tr><td>🖥️ 渲染管线</td><td>🤖 AI 行为</td></tr><tr><td>🎬 动画系统</td><td>📊 游戏规则</td></tr><tr><td>📦 资源管理</td><td>🖱️ 界面交互</td></tr></table></div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 我 C# 还没学好，能学 Unity 吗？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">能。本课程会带你从 Unity 语境直接学习 C# 核心语法——边做游戏边学编程，不要求你先系统学过 C#。C# 是地基，Unity 是房子：地基打牢，楼才盖得高。</div></div><div class="card"><h3>🔧 学好引擎，你能干嘛？</h3></div><div class="ok-box">引擎是工厂，C# 代码 + 创意是图纸——工厂给你 4 大能力，图纸决定你做出什么。</div><div class="engine-rel">
 <svg viewBox="0 0 760 380" width="100%" style="max-width:720px;margin:8px auto;display:block" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -785,7 +789,7 @@ function copyImgName(btn){
 </div><div class="ok-box"><span class="eico">🚀</span> 把 Unity 学扎实、C# 写好，上面那些游戏你也能做——本课程的 FPS 大作业，就是第一步。</div>
 </div></div>
 <div class="slide" data-page="14"><div class="slide-inner markable">
-<h1>广东省职业院校学生专业技能大赛</h1>
+<h1>广东省职业院校学生专业技能大赛</h1><div class="lead-line">这门课对应的省级赛事，和学完能去干什么</div>
 <div class="ok-box"><span class="eico">🏆</span> 胡泽川老师（带队）与彭堉斌老师从2022年起指导学生参加<strong>广东省职业院校学生专业技能大赛</strong>，累计斩获 <strong>6 项省级奖项</strong>。学好 Unity，下一个站上领奖台的就是你！</div><div class="contest-row"><img src="images/contest/photo1.png" alt="竞赛照片1" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/contest/photo2.png" alt="竞赛照片2" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/contest/photo3.png" alt="竞赛照片3" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><h3>关于这项赛事</h3><ul><li><strong>主办方</strong>：广东省教育厅</li><li><strong>宗旨</strong>：以赛促教、以赛促学，产教融合</li><li><strong>地位</strong>：全省高职院校最具权威性、代表性的综合性竞赛</li></ul></div><div class="card"><h3>我们主攻的赛项：数字化产品设计与开发</h3></div><div class="card"><table><tr><th>考核模块</th><th>涉及技能</th></tr><tr><td>三维建模与贴图</td><td>3ds Max / Maya / Blender</td></tr><tr><td>三维动画制作</td><td>角色动画、场景动画</td></tr><tr><td>交互开发</td><td><strong>C# + Unity 引擎</strong></td></tr><tr><td>项目路演</td><td>展示与答辩</td></tr></table></div><div class="ok-box">Unity 是整个赛项的<strong>核心技术</strong>——交互逻辑、游戏机制、VR/AR 交互全要靠它实现。</div><div class="card"><h3>💼 对口就业</h3></div><div class="card"><table><tr><th>方向</th><th>岗位</th></tr><tr><td>🎮 游戏开发</td><td>Unity 客户端工程师</td></tr><tr><td>🥽 VR/AR</td><td>虚拟现实开发工程师</td></tr><tr><td>🎨 互动媒体</td><td>交互设计师</td></tr><tr><td>🏭 工业仿真</td><td>数字孪生工程师</td></tr></table></div>
 </div></div>
 <div class="slide" data-page="15"><div class="slide-inner end-page">

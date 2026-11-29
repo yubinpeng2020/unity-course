@@ -414,6 +414,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -512,7 +516,7 @@ function copyImgName(btn){
 
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>角色移动的常见做法</h1>
+<h1>角色移动的常见做法</h1><div class="lead-line">让角色移动有三种做法，先把它们的差别看清楚</div>
 <div class="card"><p>前面两节，我们已经让角色"动"起来两次，但用的办法并不一样。Unity 里让一个角色移动，常见的做法有三种：</p></div>
 <div class="card"><h3>① 直接改坐标（课件11）</h3><ul><li><strong>做法</strong>：用 <code>transform.Translate</code> 每帧把坐标挪一点</li><li><strong>优点</strong>：逻辑最简单，想走哪就走哪</li><li><strong>局限</strong>：没有碰撞响应，撞上墙会<strong>穿模</strong></li></ul></div>
 <img src="images/课件11/作业_进阶_加速跑.gif" alt="效果：课件11 角色用键盘移动，按住 Shift 加速跑" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
@@ -522,7 +526,7 @@ function copyImgName(btn){
 <div class="ok-box">三种做法没有绝对的好坏，<strong>关键看对象是谁</strong>。接下来，就看为玩家角色专门设计的那一种。</div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>角色控制器 Character Controller · GetComponent</h1>
+<h1>角色控制器 Character Controller · GetComponent</h1><div class="lead-line">换上角色控制器：自带胶囊碰撞体，专为角色准备</div>
 <div class="card"><p>把 <code>Character Controller</code> 加到 Player 上，最直观的变化是：<strong>模型外面多出了一个胶囊形的线框</strong>——看着就像给角色套了个椭圆边框。它就是 Character Controller 自带的碰撞体，角色会被什么挡住，都由这个线框说了算。</p><p>这个组件是 Unity <strong>专门为角色</strong>准备的，适合第一 / 第三人称的角色——它把角色的<strong>碰撞体</strong>和<strong>移动</strong>都接管了过来。具体有什么特点，接着往下看。</p></div>
 <img src="images/课件13/角色控制器胶囊边框.png" alt="角色身上加上 Character Controller 后出现的胶囊形碰撞体线框" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>它的特点</h3><ul><li><strong>不参与物理模拟</strong>：不会被撞飞，也不会自己滑走</li><li><strong>Move 方法精确控制</strong>：走多远、往哪走，完全由代码决定</li><li><strong>自带碰撞检测</strong>：挡得住墙，又不会像刚体那样弹开</li><li><strong>台阶与斜坡</strong>：用 <code>Step Offset</code> 跨越台阶，用 <code>Slope Limit</code> 控制可攀爬的坡度</li></ul></div>
@@ -598,7 +602,7 @@ public class PlayerMove : MonoBehaviour {
 <div class="card"><h3>还差一步：让镜头跟住角色</h3><p>角色现在能走能跳了，可镜头还<strong>钉在原地</strong>——角色一跑远，画面里就看不见它了。游戏里不管是第一人称还是第三人称，镜头都是跟着角色走的。下一页就解决两件事：先让摄像机<strong>跟住角色</strong>，再让鼠标把<strong>视角转起来</strong>。</p></div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>摄像机跟随与鼠标视角 · GetComponentInChildren</h1>
+<h1>摄像机跟随与鼠标视角 · GetComponentInChildren</h1><div class="lead-line">镜头跟住角色，鼠标一转让视角转起来</div>
 <div class="card"><p>先看这一节要做成的效果：<strong>镜头始终跟着角色走</strong>，鼠标一动还能<strong>自由环视</strong>——左右转头、抬头低头，画面都跟着变，人走到哪儿镜头就跟到哪儿。这就是我们在游戏里熟悉的<strong>第一人称视角</strong>。接下来分两步把它做出来：先让摄像机跟住角色，再让鼠标把视角转起来。</p></div>
 <img src="images/课件13/最终效果.gif" alt="效果：第一人称视角下镜头跟随角色，鼠标自由环视，角色能走能跳" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 
@@ -644,7 +648,7 @@ public class PlayerRotate : MonoBehaviour {
 <img src="images/课件13/获取子节点组件.png" alt="层级窗口中 Main Camera 是 Player 的子节点，脚本往下找到它" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>作业 · 第一人称角色的移动与视角</h1>
+<h1>作业 · 第一人称角色的移动与视角</h1><div class="lead-line">第一人称角色的移动与视角，外加按 Shift 冲刺</div>
 <div class="card"><h3>基本要求</h3><ul>
 <li><strong>沿用场景</strong>：一个 <code>Player</code>，身上挂着 <code>Character Controller</code> 与 <code>PlayerMove</code>，<strong>刚体与 Capsule Collider 已移除</strong></li>
 <li><strong>能走能跳</strong>：WASD 前后左右移动、空格跳跃；水平方向用 <code>controller.Move</code> 驱动，竖直方向自己累加重力</li>

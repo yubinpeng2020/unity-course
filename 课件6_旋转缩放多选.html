@@ -414,6 +414,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -513,7 +517,7 @@ function copyImgName(btn){
 <div class="ok-box">移动解决&quot;在哪&quot;，旋转解决&quot;朝哪&quot;，缩放解决&quot;多大&quot;。三件套齐了，你就能摆出任何造型。</div>
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>旋转工具（E）</h1>
+<h1>旋转工具（E）</h1><div class="lead-line">圈着圆环转，或者直接填角度</div>
 <div class="contest-row"><div class="card" style="flex:1"><p>按 <code>E</code> 或点工具栏第三个图标，物体上出现<strong>彩色圆环</strong>。</p></div><img src="images/课件6/旋转工具按钮.png" alt="旋转工具按钮" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;max-width:10%;height:auto;max-height:none;object-fit:contain" onerror="imgMissing(this)"></div><div class="card"><ul><li><strong>鼠标圈选旋转</strong>：左键按住圆环的某个圈，按圆的方向拖动即可旋转（正方向逆时针、负方向顺时针）</li></ul></div><img src="images/课件6/场景窗口 --- 旋转物体.gif" alt="旋转物体" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><ul><li><strong>精确输入</strong>：直接在检查器（Inspector）的旋转（Rotation）框里填角度</li></ul></div><img src="images/课件6/场景窗口 --- 旋转 --- 输入.gif" alt="直接输入角度" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 
 
@@ -522,19 +526,19 @@ function copyImgName(btn){
 
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>缩放工具（R）</h1>
+<h1>缩放工具（R）</h1><div class="lead-line">拖手柄做轴向拉伸，或拖中心整体缩放</div>
 <div class="card"><p>按 <code>R</code> 或点工具栏第四个图标，物体出现<strong>三色方块手柄</strong>。</p></div><div class="card"><ul><li><strong>轴向缩放</strong>：左键拖某个手柄 → 只在该方向拉伸 / 压扁</li></ul></div><img src="images/课件6/场景窗口 --- 轴向缩放.gif" alt="轴向缩放" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><ul><li><strong>整体缩放</strong>：左键拖<strong>中心小方块</strong> → 三轴等比例缩放；或点缩放按钮去掉斜线后整体调</li></ul></div><img src="images/课件6/场景窗口 --- 整体缩放.gif" alt="整体缩放" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>多选物体</h1>
+<h1>多选物体</h1><div class="lead-line">框选、加选，以及中心点与轴心的区别</div>
 <div class="card"><p>场景里物体一多，逐个点太慢。三种多选方式，加一个框选后的聚焦技巧：</p></div><div class="card"><ul><li><strong>框选</strong>：在场景视图（Scene）空白处按住左键拖一个框，框住的都选中</li></ul></div><img src="images/课件6/场景窗口 --- 多选 --- 框选.gif" alt="框选多个物体" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><ul><li><strong>框选后聚焦（F 中心视角）</strong>：框选多个物体后按 <code>F</code>，视野自动聚焦到多物体的整体中心，方便统一观察</li></ul></div><img src="images/课件6/场景窗口 --- 多选 --- 框选 --- F.gif" alt="框选后按 F 聚焦整体中心" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><ul><li><strong>Shift / Ctrl 逐个加选</strong>：按住 <code>Shift</code> 或 <code>Ctrl</code> 左键点物体，逐个增减</li></ul></div><img src="images/课件6/场景窗口 --- 多选 --- shift.gif" alt="Shift 逐个选择" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><ul><li><strong>层级视图多选</strong>：在层级（Hierarchy）里 <code>Shift</code> 连选或 <code>Ctrl</code> 点选</li></ul></div><img src="images/课件6/场景窗口 --- 多选 ---  层级窗口.gif" alt="层级窗口多选" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 
 
 <h3>Center 与 Pivot 中心点</h3>
 <div class="card"><p>缩放 / 旋转多个物体时，操作中心有两种算法：</p></div><div class="contest-row"><div class="card" style="flex:1"><ul><li><strong>中心点（Center）</strong>：以&quot;所有选中物体的整体中心&quot;为操作点</li></ul></div><img src="images/课件6/Center按钮.png" alt="中心按钮（Center）" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;max-width:10%;height:auto;max-height:none;object-fit:contain" onerror="imgMissing(this)"></div><img src="images/课件6/场景窗口 - center 中心点缩放.gif" alt="中心点缩放（Center）" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="contest-row"><div class="card" style="flex:1"><ul><li><strong>轴心（Pivot）</strong>：以&quot;最后一个选中物体的自身中心&quot;为操作点</li></ul></div><img src="images/课件6/Pivot按钮.png" alt="轴心按钮（Pivot）" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;max-width:10%;height:auto;max-height:none;object-fit:contain" onerror="imgMissing(this)"></div><img src="images/课件6/场景窗口 --- pivot 轴心缩放.gif" alt="轴心缩放（Pivot）" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 为什么多选缩放时物体&quot;飞&quot;了？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">多半是 Center / Pivot 模式没选对。想整体一起缩放用 Center，想绕着某个物体转用 Pivot。</div></div>
 </div></div>
-<div class="slide" data-page="6"><div class="slide-inner markable"><h1>作业 — 物体操作造型</h1>
+<div class="slide" data-page="6"><div class="slide-inner markable"><h1>作业 — 物体操作造型</h1><div class="lead-line">用 5 个立方体旋一旋、拉一拉，拼出一个造型</div>
 <div class="ok-box"><span class="eico">📌</span> <strong>新建 5 个立方体（Cube）</strong>，用缩放和旋转组合出一个造型。</div>
 <img src="images/课件6/作业总览.png" alt="物体操作造型总览" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><p><strong>要求</strong>：对这 5 个立方体做<strong>缩放</strong>与<strong>旋转</strong>，参照示例或自创一个造型，然后在三个正交视图（Front / Left / Top）下检查是否&quot;站得正&quot;。</p></div>

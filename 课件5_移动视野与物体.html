@@ -416,6 +416,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -516,11 +520,11 @@ function copyImgName(btn){
 <div class="ok-box">学好"看"，才能"做"。先把眼睛练熟，再把物体摆准。</div>
 </div></div>
 <div class="slide" data-page="2"><div class="slide-inner markable">
-<h1>变换工具总览</h1>
+<h1>变换工具总览</h1><div class="lead-line">Q、W、E、R、Y 五个变换工具分别管什么</div>
 <div class="card"><p>场景视图左上角的<strong>工具栏</strong>，从左到右依次是：</p></div><div class="contest-row"><img src="images/课件5/p3_2.png" alt="变换工具栏" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;max-width:10%;height:auto;max-height:none;object-fit:contain" onerror='this.style.display="none"'><div class="card" style="flex:1"><table><tr><th>名称</th><th>快捷键</th><th>作用</th></tr><tr><td><span style="color:#4FC3F7">查看工具 View</span></td><td><code>Q</code></td><td>平移 / 旋转摄像机视野</td></tr><tr><td>移动工具 Move</td><td><code>W</code></td><td>移动选中的物体</td></tr><tr><td>旋转工具 Rotate</td><td><code>E</code></td><td>旋转物体</td></tr><tr><td>缩放工具 Scale</td><td><code>R</code></td><td>缩放物体</td></tr><tr><td>矩形工具 Rect</td><td><code>T</code></td><td>2D / UI 元素排版</td></tr><tr><td>变换组件按钮</td><td><code>Y</code></td><td>移动/旋转/缩放游戏对象</td></tr></table></div></div>
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>查看工具：平移 · 聚焦 · 转动</h1>
+<h1>查看工具：平移 · 聚焦 · 转动</h1><div class="lead-line">查看工具：平移视野、F 键聚焦、转动视角</div>
 <div class="contest-row"><div class="card" style="flex:1"><p>按 <code>Q</code> 或直接点工具栏第一个图标，进入<strong>查看工具</strong>。掌握三种操作：平移、聚焦、转动。</p><p><strong>临时切换</strong>：不论当前用哪个工具，按住<strong>鼠标滚轮不放</strong>拖动，临时变成查看工具，松开恢复</p></div><img src="images/课件5/查看工具按钮.png" alt="查看工具按钮" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;max-width:10%;height:auto;max-height:none;object-fit:contain" onerror="imgMissing(this)"></div>
 <h3>① 平移视野</h3>
 <div class="card"><p><strong>按住鼠标左键拖动</strong> → 视野跟着平移（上下左右看）</p></div>
@@ -545,7 +549,7 @@ function copyImgName(btn){
 
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>导航器（Gizmo）与视角模式</h1>
+<h1>导航器（Gizmo）与视角模式</h1><div class="lead-line">右上角那个小坐标轴，和正交 / 透视两种看法</div>
 <div class="card"><p>场景视图右上角那个<strong>小坐标轴</strong>叫 <strong>导航器（Gizmo）</strong>，它就是你的"指南针"——永远指示当前视角朝向。<strong>转动场景视野时，导航器（Gizmo）会同步转动</strong>，所以无论怎么转，看一眼它就知道"我现在面朝哪边"。</p></div>
 <img src="images/课件5/场景窗口 --- 导航器 --- 视角切换.gif" alt="导航器切换视角" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><ul><li>Unity 使用<strong>左手坐标系</strong>：红 X（左右）、绿 Y（上下）、蓝 Z（前后）</li><li>想象自己站在原点：X 是东西，Y 是上下，Z 是南北</li></ul></div>
@@ -578,7 +582,7 @@ function copyImgName(btn){
 
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>选中物体与移动工具</h1>
+<h1>选中物体与移动工具</h1><div class="lead-line">选中物体后，沿轴或沿面把它挪过去</div>
 <div class="card"><h3>选中物体</h3><ul><li>在场景（Scene）或层级（Hierarchy）中<strong>左键点击</strong>物体，它会出现<strong>橙色边框</strong>，表示已选中</li><li>选中后，右侧 <strong>检查器（Inspector）</strong> 显示它的所有属性</li></ul></div>
 <img src="images/课件5/选中物体橙色边框.png" alt="选中物体橙色边框" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 橙色边框是什么？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">是 Unity 的"选中标记"。有它，你接下来的移动 / 旋转 / 缩放才会作用在这个物体上。</div></div>
@@ -604,7 +608,7 @@ function copyImgName(btn){
 <div class="ok-box"><span class="eico">💬</span> 验收标准：把一个立方体从 (0,0,0) 精确移到 (3, 1, -2)，用输入框完成。</div>
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>作业 — 四个物体并排</h1>
+<h1>作业 — 四个物体并排</h1><div class="lead-line">把上节课的四个物体摆到平面上，正面一字排开</div>
 <div class="ok-box"><span class="eico">📌</span> 承接上节课：把你在课件4中创建的 4 个物体（Cube / Sphere / Capsule / Cylinder）移动到 Plane 平面上，并排摆好。</div>
 <div class="card"><p><strong>要求</strong>：将 4 个物体并排摆在 <strong>Plane 平面上</strong>，满足以下三个条件。</p></div>
 <img src="images/课件5/作业四个物体总览.gif" alt="四个物体并排总览" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">

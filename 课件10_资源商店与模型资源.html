@@ -424,6 +424,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -529,23 +533,23 @@ function copyImgName(btn){
 
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>为什么要用资源商店</h1>
+<h1>为什么要用资源商店</h1><div class="lead-line">自己建模太慢，直接用装进 Unity 就能用的成套资源</div>
 <div class="card"><p>自己做模型、画贴图、配材质，一个场景就要做很久。课件9 用的 <strong>Poly Haven</strong> 是免费模型站，而<strong>资源商店</strong>给的是&quot;装进 Unity 就能用的成套资源&quot;。</p></div><img src="images/课件10/中国资源商店首页.png" alt="中国资源商店首页" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>现在用「Unity 中国资源商店」</h3><ul><li>2026 年 3 月 31 日起，<strong>海外 Unity 资源商店（assetstore.unity.com）不再向中国内地及港澳地区用户提供服务</strong>，免费和已购资源都无法再访问。</li><li>现在改用 <strong>Unity 中国资源商店</strong>：<a href="https://assetstore.u3d.cn" target="_blank" rel="noopener">https://assetstore.u3d.cn</a>，用 <strong>Unity 中国账号</strong>登录（就是<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">课件2</mark> 里注册的那个账号）。</li><li>中国资源商店支持 <strong>Unity 2021 / 2022 LTS 和团结引擎</strong>，本课程用的 Unity 2022 LTS 在支持范围内。</li><li>编辑器的「窗口 → 资源商店」菜单从 <strong>Unity 2020.1</strong> 起就已经被移除了，网上早些年的教程里那一步在现在的版本里不存在。</li></ul></div><div class="card"><table><tr><th>对比</th><th>Unity 资源商店</th><th>Poly Haven 等免费模型站</th></tr><tr><td>资源形态</td><td>Unity 工程包：模型 / 材质 / 贴图 / 预制体 / 示例场景</td><td>fbx 模型 + 贴图，自己拼</td></tr><tr><td>导入方式</td><td>包管理器「我的资产」→ 下载 → 导入，不用离开编辑器</td><td>下载压缩包 → 解压 → 拖进项目（Project）→ 修 NormalMap</td></tr><tr><td>与 Unity 的配合</td><td>材质、Shader、比例都配好，拖进场景就能用</td><td>常要自己配材质、开约束比例缩放、调朝向</td></tr><tr><td>资源类型</td><td>环境、角色（带骨骼动画）、2D、特效、音频、工具，还有整套项目模板</td><td>模型 / 贴图 / HDRI 三类</td></tr><tr><td>资源库</td><td>账号里的「我的资源」记着获取过的资源，换电脑重新下载即可</td><td>直接下载，没有账号库</td></tr></table></div><div class="card"><h3>资源商店的优越性</h3><ul><li><strong>直接给 Unity 用</strong>：下载下来就是 Unity 工程结构，预制体、材质都配好，拖进场景就能用，省掉&quot;拼材质、调比例&quot;的环节</li><li><strong>一步导入</strong>：获取 → 包管理器下载 → 导入，全程在编辑器里完成</li><li><strong>挑得明白</strong>：详情页标注支持的 Unity 版本、文件大小和内容清单，下载前就能判断能不能用</li><li><strong>要什么有什么</strong>：从环境、角色到特效、音频、工具都覆盖，Poly Haven 只有模型 / 贴图 / HDRI</li></ul></div><div class="card"><h3>商店里有什么</h3></div><div class="card"><table><tr><th>类别</th><th>能拿到什么</th></tr><tr><td>3D · 环境</td><td>场景地图、地形、建筑、道路、植被</td></tr><tr><td>3D · 角色</td><td>人物/生物模型（很多带骨骼动画）</td></tr><tr><td>2D</td><td>界面素材、图标、2D 角色与场景</td></tr><tr><td>视觉特效</td><td>粒子特效、Shader</td></tr><tr><td>音频</td><td>背景音乐、音效</td></tr><tr><td>工具</td><td>编辑器增强、功能插件</td></tr><tr><td>模板</td><td>完整项目框架（如 FPS 模板）</td></tr></table></div><div class="card"><p>商店里既有付费资源，也有<strong>免费资源</strong>——免费资源完全够用来做课程项目。</p></div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>登录 Unity 中国账号</h1>
+<h1>登录 Unity 中国账号</h1><div class="lead-line">用课件2 注册的 Unity 中国账号进店</div>
 <div class="card"><p>打开 <a href="https://assetstore.u3d.cn" target="_blank" rel="noopener">https://assetstore.u3d.cn</a>（点链接直接在新标签页打开），右上角点「登录」，用课件2 注册的 Unity 中国账号进店。</p></div><div class="card"><p><strong>①</strong> 打开链接，点右上角「头像」→「登录」</p></div><img src="images/课件10/登陆.png" alt="点头像，再点登录" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><p><strong>②</strong> 弹窗「登录 Unity 中国资源商店」：勾选「同意协议」，点「使用 Unity ID 登录」</p></div><img src="images/课件10/登陆2.png" alt="勾选同意协议，点使用 Unity ID 登录" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><p><strong>③</strong> 若已登录过 Unity 账号，会询问是否允许「Unity 中国资源商店」绑定该账号：点「允许」</p></div><img src="images/课件10/登陆3.png" alt="点允许，绑定 Unity 账号" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><p><strong>④</strong> 绑定后弹出「更新提示」：点「我已阅读并同意」</p></div><img src="images/课件10/登陆4.png" alt="更新提示：点我已阅读并同意" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><p><strong>登录成功</strong>后，右上角会出现你的头像，就可以开始找资源了。</p></div><img src="images/课件10/登陆5.png" alt="登录成功后的商店首页" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>搜索资源</h1>
+<h1>搜索资源</h1><div class="lead-line">搜索、分类、筛选，三步找到要的资源</div>
 <div class="card"><h2>一、首页上找资源：搜索 · 分类 · 价格</h2><p>首页上找资源，就靠这三个入口：</p></div><div class="card"><h3>① 搜索框</h3><ul><li><strong>入口</strong>：首页顶部中间，中英文都能搜，边输边给搜索建议</li><li><strong>操作后</strong>：点「搜索」或按回车，跳到资源列表页，结果按资源卡片排开</li></ul></div><div class="img-pair"><img src="images/课件10/搜索框.png" alt="搜索框入口" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件10/搜索框-结果页.png" alt="搜索后的列表页" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><h3>② 分类入口</h3><ul><li><strong>入口</strong>：搜索框下面一排分类——角色（人物）、环境（天空）、3D（树木）、2D、AI Hub、官方资产、新手必备；「3D（树木）」下面再细分：着色器、树木、材质、纹理、载具、武器</li><li><strong>本质</strong>：点分类 ＝ 在搜索框里搜这个大类关键词，落到同一类资源的列表页（例：点「3D（树木）」→ 树木类资源）</li></ul></div><div class="img-pair"><img src="images/课件10/大类.png" alt="分类入口" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件10/大类-结果页.png" alt="分类的资源列表页" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><h3>③ 资源卡片</h3><ul><li><strong>入口</strong>：首页的卡片上有缩略图、资源名、标签；<strong>免费资源标「免费」，付费的显示价格和折扣</strong></li><li><strong>操作后</strong>：点开卡片是资源详情页，价格（或「免费获取」按钮）在这一页</li></ul></div><div class="img-pair"><img src="images/课件10/资源卡片.png" alt="资源卡片" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件10/资源卡片-详情页.png" alt="资源详情页" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><h2>二、资源列表页：叠加筛选条件</h2><p>在首页点「搜索」、点某个分类、点「查看更多」，都会跳到<strong>资源列表页</strong>——想看免费资源，就在这里加筛选条件：</p></div><div class="card"><h3>右侧筛选栏</h3><ul><li><strong>价格 → 勾「免费资源」</strong>：结果里只留免费的</li><li>条件还能叠加：具体大类 / 小类、<strong>Unity 版本 → Unity 2022.x</strong>、发布日期、发布者</li></ul></div><img src="images/课件10/右侧筛选栏-免费资源.png" alt="资源列表页：右侧筛选栏勾免费资源" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>添加至我的资源</h1>
+<h1>添加至我的资源</h1><div class="lead-line">把免费资源加进「我的资源」，之后随时能下</div>
 <div class="card"><p>以添加一个 <strong>地形</strong> 资源为例，把整条流程走一遍：</p></div><div class="card"><h3>① 从大类进：「环境（天空）」→「地形」</h3><ul><li>「分类」里点「<strong>环境（天空）</strong>」，再点「<strong>地形</strong>」，进入地形类资源列表</li></ul></div><img src="images/课件10/添加地形1-大类.png" alt="大类中选择环境（天空）再到地形" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>② 勾「免费资源」，挑一个目标资源</h3><ul><li>右侧筛选栏 → 价格 → 勾「<strong>免费资源</strong>」，列表里就只剩免费的</li><li>在结果里挑一个地形资源，点开它的卡片</li></ul></div><img src="images/课件10/添加地形2-免费资源.png" alt="勾选免费资源后选择目标地形资源" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>③ 看资源的信息</h3><ul><li><strong>概述</strong>：确认<strong>支持的 Unity 版本</strong>里有 2022</li><li><strong>资源包内容</strong>：看<strong>文件大小</strong>和<strong>目录</strong>，判断包里有什么、值不值得下</li></ul></div><div class="img-pair"><img src="images/课件10/添加地形3-概述.png" alt="概述：支持的 Unity 版本" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件10/添加地形4-资源包内容.png" alt="资源包内容：文件大小与目录" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="card"><h3>④ 点「免费获取（添加至我的资源）」</h3><ul><li>详情页点「<strong>免费获取（添加至我的资源）</strong>」，资源就记到账号下——这一步只是&quot;拿到资格&quot;，还没下载到电脑</li><li>弹窗里点「<strong>我已阅读并同意</strong>」</li><li>网页上显示「<strong>添加至我的资源</strong>」</li><li>之后可以在商店右上角「<strong>我的资源</strong>」里核对</li></ul></div><div class="img-pair"><img src="images/课件10/添加地形5-免费获取.png" alt="点免费获取，添加到我的资源" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件10/添加地形6-同意协议.png" alt="弹窗点我已阅读并同意" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件10/添加地形7-已添加至我的资源.png" alt="网页显示添加至我的资源" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div>
 </div></div>
 <div class="slide" data-page="7"><div class="slide-inner markable">
-<h1>下载并导入到项目</h1>
+<h1>下载并导入到项目</h1><div class="lead-line">回编辑器，在包管理器的「我的资产」里下载并导入</div>
 <div class="card"><p>回到 Unity 编辑器，把网页上获取到的资源真正下载到项目里：</p></div>
 <div class="card"><h3>① 打开包管理器</h3><ul><li>菜单 <strong>窗口（Window）→ 包管理器（Package Manager）</strong>，打开包管理器窗口</li></ul></div><img src="images/课件10/包管理器1-打开.png" alt="打开包管理器" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>② 切到「我的资产」</h3><ul><li>左上角下拉框把「<strong>包：内置</strong>」切换成「<strong>我的资产</strong>」——你账号获取过的资源都在这里</li></ul></div><img src="images/课件10/包管理器我的资产.png" alt="切到我的资产" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
@@ -555,7 +559,7 @@ function copyImgName(btn){
 <div class="ok-box">如果「我的资产」列表是空的：检查编辑器右上角登录的是不是同一个 Unity 中国账号——账号不一致就看不到资源。</div>
 </div></div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
-<h1>离线资源包 · 导入（Import Package）</h1>
+<h1>离线资源包 · 导入（Import Package）</h1><div class="lead-line">没网时走这条路：老师发的 .unitypackage 离线导入</div>
 <div class="card"><p>资源商店要用网、要登录。机房网速慢、宿舍断网的时候，商店页面打不开、包管理器一直转圈、账号也登不上，手上的活就卡住了。</p><p>这时候走另一条路：老师提前把资源导出成一个<strong>资源包文件</strong>发下来，学生在 Unity 里导入——<strong>不用网、不用登录</strong>，进到工程里的东西和从商店下载的完全一样。</p></div>
 <div class="card"><h3>资源包里装的是什么</h3><p><code>.unitypackage</code> 是 Unity 自己的打包格式，把<strong>模型、贴图、材质、预制体，以及它们之间的引用关系</strong>一起装进一个文件。</p><ul><li><strong>和课件9 的 FBX 不是一回事</strong>：FBX 只有网格和贴图，材质要自己重配、预制体要自己做</li><li><strong>导进去就是能用的状态</strong>：材质连着、预制体直接拖进场景就能跑</li></ul></div>
 <div class="card"><h3>包从哪来、放哪</h3><ul><li><strong>从哪来</strong>：老师在工程里把资源导出成包（导出方法见<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">页面8「导出资源包」</mark>），发到班级群或课程平台</li><li><strong>放哪</strong>：下载到电脑上任意文件夹即可，建议放在工程旁边的 <code>资源包/</code> 里</li><li><strong>不用解压</strong>——它本身就是 Unity 的包，解压出来反而是一堆散文件，导不回去</li></ul><p>这一课发下来的就是下面这四个包，正好对应作业要的三类资源加上地形：</p><table><tr><th>包文件</th><th>对应作业哪一类</th><th>导入后在 Assets 下能看到什么</th></tr><tr><td><code>Stylized NPC.unitypackage</code><br>4.4 MB</td><td>角色-人物</td><td><code>Stylized NPC - Peasant Nolant</code>：4 个预制体、材质，还带一个 Demo 场景</td></tr><tr><td><code>Cartoon Animal.unitypackage</code><br>11 MB</td><td>角色-动物</td><td><code>Cartoon Animal Pack 01</code>：7 个预制体（6 只动物）、6 套动画控制器、一个演示场景</td></tr><tr><td><code>M_ComicsSkybox.unitypackage</code><br>11 MB</td><td>天空盒</td><td><code>M_ComicsSkybox</code>：只有 1 个材质和它的贴图，换天空盒时把它填进 Skybox Material 就行</td></tr><tr><td><code>Pure Poly.unitypackage</code><br>23 MB</td><td>地形</td><td><code>Pure Poly/Free Low Poly Nature Pack</code>：34 个预制体（树、石头、地形块）、3 个示例场景</td></tr></table><p>四个包加起来约 50 MB——<strong>一次导一个</strong>，导完看一遍再导下一个，别一口气全倒进工程。</p></div>
@@ -571,7 +575,7 @@ function copyImgName(btn){
 <div class="ok-box"><span class="eico">⚠️</span> <strong>把 .unitypackage 当成压缩包，是最常见的误会</strong><br>它不能解压、双击也没反应，只能在 Unity 里走「导入包」这条路。包里也不带商店的获取记录，换电脑要用，就把包留好。</div>
 </div></div>
 <div class="slide" data-page="9"><div class="slide-inner markable">
-<h1>导出资源包 · 导出（Export Package）</h1>
+<h1>导出资源包 · 导出（Export Package）</h1><div class="lead-line">把做好的文件夹导出成 .unitypackage，换台机器接着做</div>
 <div class="card"><p>反过来也有用：想把做好的东西<strong>带走</strong>——换台机器接着做、发给同学、交作业、请老师帮忙排查，都可以打包成一个 <code>.unitypackage</code>。</p><p>打包的对象是<strong>工程里的文件夹</strong>，既不是单个场景，也不是整个工程。</p></div>
 <div class="card"><h3>① 在项目（Project）里选中要打包的文件夹</h3><ul><li>选中 <code>Assets</code> 下<strong>自己做的那个文件夹</strong>（例：<code>Assets/我的场景</code>）</li><li><strong>别直接选 Assets 本身</strong>——那样会把商店下载的资源、导入的模型全部打进去，包从几 MB 变成几百 MB</li></ul></div>
 <img src="images/课件10/导出包1-选中文件夹.png" alt="在项目窗口选中自己要打包的文件夹" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
@@ -584,7 +588,7 @@ function copyImgName(btn){
 <div class="ok-box"><span class="eico">💡</span> <strong>资源包是「离线快递」，不是备份</strong><br>它只装你选中的那几个文件夹。整个工程要留底，还是整份拷贝，或者放进版本管理。</div>
 </div></div>
 <div class="slide" data-page="10"><div class="slide-inner markable">
-<h1>使用地形资源</h1>
+<h1>使用地形资源</h1><div class="lead-line">地形摆进场景，先把发紫的材质修好再用</div>
 <div class="card"><p>地形资源导入后（页面6「下载并导入到项目」），先把它<strong>摆进场景</strong>当场地，再顺手把<strong>紫色材质修好</strong>，场地就能用了。</p></div>
 <div class="card"><h3>① 修复材质着色器（解决紫色）</h3><ul>
 <li>导入后材质发紫，是资源自带的 <strong>Shader</strong> 和本项目的渲染管线没对上——这是资源商店资源的常见现象</li>
@@ -624,11 +628,11 @@ function copyImgName(btn){
 <img src="images/课件10/Demo场景.png" alt="双击打开 Assets/资源名/Scenes 下的示例场景" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 </div></div>
 <div class="slide" data-page="11"><div class="slide-inner markable">
-<h1>常见问题</h1>
+<h1>常见问题</h1><div class="lead-line">发紫、比例不对、导入报错，这些常见问题怎么解</div>
 <div class="ok-box"><strong>地形显示成紫色（紫红色）怎么办？</strong><br>资源自带的 Shader 和本项目的渲染管线对不上——按<strong>页面9「使用地形资源」①</strong>把材质 Shader 改成 Standard、全部材质改完后按 Ctrl+S 保存即可。</div><div class="ok-box"><strong>地形太大 / 太小、比例不对？</strong><br>外部模型比例常和 Unity 不一致，用<strong>课件9</strong>学的<strong>约束比例缩放</strong>整体调整，别只拉一个轴。</div><div class="ok-box"><strong>「我的资产」里找不到刚获取的资源？</strong><br>要么编辑器没登录 Unity 中国账号，要么资源还在同步（等几分钟刷新），要么资源已被发布者下架——换一个同类资源即可。</div><div class="ok-box"><strong>导入特别慢 / 卡住？</strong><br>资源包大。下载前先在详情页看文件大小，课程作业选 100 MB 以内的就够；导入时不要同时做其他重活。</div><div class="ok-box"><strong>「导入包」里找不到「自定义包（Custom Package…）」？</strong><br>看清楚别点到「导入新资源（Import New Asset…）」，那条是导单个图片 / 模型的。路径是 <strong>资源（Assets）→ 导入包（Import Package）→ 自定义包（Custom Package…）</strong>。</div><div class="ok-box"><strong>.unitypackage 双击没反应，是不是文件坏了？</strong><br>不是。它不是能双击打开的压缩包，只能在 Unity 里走「导入包 → 自定义包」这条菜单进来。</div><div class="ok-box"><strong>导入后预制体发灰、场景里东西少了？</strong><br>包里的<strong>依赖没打全</strong>。让发包的人重新导一次，导出时把相关文件夹一起选上（或保留「包含依赖项」）。</div>
 </div></div>
 <div class="slide" data-page="12"><div class="slide-inner markable">
-<h1>作业 · 在资源商店获取资源，搭"角色（人物 + 动物）+ 天空盒 + 地形"场景</h1>
+<h1>作业 · 在资源商店获取资源，搭"角色（人物 + 动物）+ 天空盒 + 地形"场景</h1><div class="lead-line">作业：在商店取资源，搭出角色、天空盒、地形三件套</div>
 <div class="card"><h3>基本要求</h3><ul>
 <li><strong>选三类资源</strong>：在资源商店里选 <code>天空盒资源</code>、<code>角色-人物</code>、<code>角色-动物</code>（免费即可），各至少 1 个</li>
 <li><strong>下载并导入</strong>：按<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">页面6「下载并导入到项目」</mark>把三类资源下到工程</li>

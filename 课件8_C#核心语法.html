@@ -391,6 +391,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
   border:1px solid var(--border);background:var(--bg-card);color:var(--text);transition:border-color .15s,color .15s}
 .img-missing button:hover{border-color:var(--accent);color:var(--accent)}
 .img-missing .im-dir{width:100%;font-size:11.5px;opacity:.75;margin-top:2px}
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -499,13 +503,13 @@ function copyImgName(btn){
 <div class="goal-grid"><div class="goal-card"><span class="goal-icon">🎯</span><span class="goal-text">知道 C# 是 Unity 的官方脚本语言，会配置运行环境</span></div><div class="goal-card"><span class="goal-icon">🔍</span><span class="goal-text">掌握变量声明、常用数据类型与命名规则（含 Unity 常用类型）</span></div><div class="goal-card"><span class="goal-icon">📝</span><span class="goal-text">会用 if / switch 分支，用 for / while / foreach 循环</span></div><div class="goal-card"><span class="goal-icon">💻</span><span class="goal-text">会定义与调用方法，理解"脚本就是类"</span></div><div class="goal-card"><span class="goal-icon">🧩</span><span class="goal-text">会用 public / [SerializeField] 调参，用 List 管理多个对象</span></div><div class="goal-card"><span class="goal-icon">✅</span><span class="goal-text">完成九九乘法表、求最大公约数与 Unity 语境小练习</span></div></div>
 <div class="ok-box">前面学的都是&quot;搭场景&quot;，从本节开始学&quot;写逻辑&quot;。C# 就是你对 Unity 下命令的语言。</div>
 </div></div><div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>C# 是什么</h1>
+<h1>C# 是什么</h1><div class="lead-line">C# 的来历，以及它从写出来到跑起来的过程</div>
 <div class="card"><h3>编程语言发展简史</h3></div><div class="card"><table><tr><th>时代</th><th>标志</th></tr><tr><td>💾 <strong>1946-1950 机器语言</strong></td><td>穿孔卡片，直接操控硬件</td></tr><tr><td>📝 <strong>1950-1960 汇编语言</strong></td><td>用助记符代替 0 和 1</td></tr><tr><td>🚀 <strong>1957-今 高级语言</strong></td><td>Fortran(1957) → C(1972) → C++(1983) → Java(1995) → <strong>C#(2000)</strong></td></tr></table></div><div class="ok-box">从穿卡片到敲键盘，C# 站在 50 年语言演进之巅。</div><div class="card"><p>C#（读作 C Sharp）是微软在 2000 年发布的面向对象高级编程语言。</p></div><div class="card"><table><tr><th>特点</th><th>一句话说明</th></tr><tr><td>📝 <strong>语法简洁</strong></td><td>易于学习和使用</td></tr><tr><td>🧱 <strong>面向对象</strong></td><td>彻底的面向对象设计</td></tr><tr><td>🛡️ <strong>类型安全</strong></td><td>编译时检查类型，减少错误</td></tr><tr><td>♻️ <strong>自动垃圾回收</strong></td><td>自动管理内存，不用手动释放</td></tr><tr><td>🌍 <strong>跨平台</strong></td><td>桌面、Web、移动端、云——一套语言全搞定</td></tr></table></div><div class="card"><ul><li>应用领域：Windows 桌面应用 · Web 开发 · <strong>游戏开发（Unity）</strong> · 移动应用</li></ul></div><div class="card"><h3>⚙️ C# 怎么跑起来的？</h3><p>C# 不能单独运行，需要 <strong>.NET</strong> 这个运行平台。可以把 .NET 理解成 C# 的&quot;引擎&quot;——代码写完了，.NET 负责帮你编译和执行。</p></div><div class="card"><table><tr><th>✍️ 编写 C# 源码</th><th>→</th><th>🔧 .NET 编译</th><th>→</th><th>⚡ .NET 运行时</th><th>→</th><th>🚀 程序运行</th></tr><tr><td>写 <code>.cs</code> 文件（人能读懂）</td><td></td><td>转成中间代码（IL）</td><td></td><td>实时翻译成机器指令</td><td></td><td>CPU 执行出结果</td></tr></table></div><div class="card"><ul><li>.NET 框架 = 公共语言运行库（CLR）+ 基类库（BCL）+ 编程工具</li><li>C# 代码 → 编译成 IL 中间码 → 运行时 JIT 实时翻译成机器码 → CPU 执行</li><li>.NET Core：开源、跨平台、基于云，为现代应用场景设计</li></ul></div><img src="images/课件8/csharp-dotnet-arch.png" alt="C#与.NET关系" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 </div></div><div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>在线编译器</h1>
+<h1>在线编译器</h1><div class="lead-line">三个在线编译器，不用装环境就能写代码</div>
 <div class="ok-box">本课程的 C# 练习都可以直接在下面的在线编译器里完成，无需安装本地开发环境。</div><div class="card"><h3>① 菜鸟教程</h3><p>网址：<a href="https://www.runoob.com/try/runcode.php?filename=helloworld&amp;type=csharp" target="_blank" rel="noopener">https://www.runoob.com/try/runcode.php?filename=helloworld&amp;type=csharp</a></p><ol><li>打开浏览器，访问上述网址</li><li>页面中间找到代码编辑器（已预填示例代码）</li><li>点击编辑器右上角&quot;点击运行&quot;按钮</li><li>右侧窗口显示运行结果</li></ol></div><div class="ok-box"><span class="eico">✅</span> 优点：中文界面，无需安装，打开即用</div><div class="card"><h3>② Tutorialspoint</h3><p>网址：<a href="https://www.tutorialspoint.com/compile_csharp_online.php" target="_blank" rel="noopener">https://www.tutorialspoint.com/compile_csharp_online.php</a></p><ol><li>打开浏览器，访问上述网址</li><li>左上角代码编辑区已预填示例代码</li><li>点击左上角&quot;Execute&quot;按钮</li><li>右侧窗口显示运行结果</li></ol></div><div class="ok-box"><span class="eico">⭐</span> 特点：支持键盘输入（Console.ReadLine 可用），其他在线编译器大多不支持</div><div class="card"><h3>③ DotNetFiddle</h3><p>网址：<a href="https://dotnetfiddle.net/" target="_blank" rel="noopener">https://dotnetfiddle.net/</a></p><ol><li>打开浏览器，访问上述网址</li><li>中间代码编辑区已预填示例代码</li><li>点击顶部&quot;Run&quot;按钮</li><li>底部窗口显示运行结果</li></ol></div><div class="ok-box"><span class="eico">💡</span> 特点：界面简洁、支持多种.NET版本切换、可分享代码链接</div><div class="card"><h3>对比总结</h3></div><div class="card"><table><tr><th>编译器</th><th>中文界面</th><th>键盘输入</th><th>分享代码</th><th>适合场景</th></tr><tr><td>菜鸟教程</td><td>✅</td><td>❌</td><td>❌</td><td>新手入门</td></tr><tr><td>Tutorialspoint</td><td>❌</td><td>✅</td><td>❌</td><td>需要交互的程序</td></tr><tr><td>DotNetFiddle</td><td>❌</td><td>❌</td><td>✅</td><td>代码分享、多版本测试</td></tr></table></div><div class="ok-box"><span class="eico">💡</span> 课件网页顶部导航栏已内置跳转按钮，上课时直接点击即可打开。<br>建议：课堂统一以 VS Code 为主，在线编译器作为备用方案。</div>
 </div></div><div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>变量与数据类型</h1>
+<h1>变量与数据类型</h1><div class="lead-line">变量像贴了标签的盒子，类型决定能装什么</div>
 <div class="card"><ul><li>类比：变量就像贴了标签的<strong>盒子</strong></li><li style="margin-left:24px;list-style-type:circle">盒子的<strong>类型</strong>决定能放什么：整数盒、小数盒、文字盒</li><li style="margin-left:24px;list-style-type:circle">盒子上有<strong>标签</strong>（变量名）：age、name、score</li><li style="margin-left:24px;list-style-type:circle">盒子里<strong>装东西</strong>（值）：18、&quot;张三&quot;、95.5</li><li>变量 = 一块有名字的内存空间，程序运行时值可以改变</li><li>必须先<strong>声明</strong>再<strong>使用</strong></li></ul></div>
 <div class="var-box-diagram">
 <svg viewBox="0 0 680 250" style="max-width:650px;margin:0 auto;display:block" width="100%">
@@ -574,7 +578,7 @@ function copyImgName(btn){
 </div><div class="card"><p><strong>命名规则（Camel 驼峰）</strong>：首单词小写，其余首字母大写，如 <code>studentName</code>；常量全大写 <code>PI</code>。</p></div><div class="card"><table><tr><th>类型</th><th>类别</th><th>字节数</th><th>位数</th><th>有效数字</th><th>说明</th><th>示例</th></tr><tr><td><code>int</code></td><td>整数</td><td>4</td><td>32</td><td>—</td><td>整数，最常用</td><td><code>int age = 18;</code></td></tr><tr><td><code>double</code></td><td>小数</td><td>8</td><td>64</td><td>15~16位</td><td>双精度小数</td><td><code>double pi = 3.14;</code></td></tr><tr><td><code>float</code></td><td>小数</td><td>4</td><td>32</td><td>7位</td><td>单精度小数</td><td><code>float price = 9.9f;</code></td></tr><tr><td><code>decimal</code></td><td>小数</td><td>16</td><td>128</td><td>28~29位</td><td>高精度（财务用）</td><td><code>decimal m = 1.12m;</code></td></tr><tr><td><code>bool</code></td><td>布尔</td><td>1</td><td>8</td><td>—</td><td>真或假</td><td><code>bool ok = true;</code></td></tr><tr><td><code>char</code></td><td>字符</td><td>2</td><td>16</td><td>—</td><td>单个字符</td><td><code>char g = 'A';</code></td></tr><tr><td><code>string</code></td><td>字符串</td><td>不定</td><td>不定</td><td>—</td><td>文本</td><td><code>string n = &quot;张三&quot;;</code></td></tr></table></div><div class="ok-box">位（bit）是计算机存储的最小单位，每个位只能表示 0 或 1。8 个 bit 组成 1 个<strong>字节</strong>。就像用厘米量高度，字节是度量数据大小的&quot;单位&quot;。</div><div class="ok-box"><strong>精度</strong>指小数点后能保留多少位有效数字：<code>float</code>（约7位）&lt; <code>double</code>（约15位）&lt; <code>decimal</code>（约28位）。日常计算用<code>double</code>足够，算钱用<code>decimal</code>。</div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 为什么位数越大，有效数字就越多？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))">位数决定了能存储多少种状态。4字节（32位）有 2³² ≈ 42亿种组合，8字节（64位）有 2⁶⁴ ≈ 1844亿亿种——更大的&quot;空间&quot;能表示更多小数位，精度自然更高。就像一张纸越大，能写的小数位数越多。</div></div><div class="card"><h3>进阶：值类型与引用类型</h3><p>C# 的数据类型分两大类：</p><ul><li><strong>值类型</strong>：变量里<strong>直接存数据</strong>（<code>int</code>、<code>float</code>、<code>bool</code>、<code>char</code>、<code>struct</code>、<code>enum</code>）</li><li><strong>引用类型</strong>：变量里存的是<strong>地址</strong>，指向真正的数据（<code>class</code>、数组、<code>string</code>）</li></ul></div><div class="ok-box">简单记：值类型&quot;本身就是数据&quot;，引用类型&quot;指向数据的地址&quot;。<br>日常写 Unity 脚本先不用深究，记住 <code>Vector3</code>、<code>GameObject</code>、数组都是引用类型就够了。</div>
 <div class="card"><p><strong>在 Unity 里怎么选</strong>：<code>float</code>（速度/力度/坐标，Unity 默认小数用 float）、<code>int</code>（血量/分数）、<code>bool</code>（开关）、<code>string</code>（名字/标签）、<code>Vector3</code>（三维坐标，如 <code>transform.position</code>）。</p></div><button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ <code>int</code> 和 <code>double</code> 有什么区别？</button><div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))"><code>int</code> 只能存整数（会丢掉小数），<code>double</code> 存小数。除法时 <code>5/2=2</code>（int），<code>5.0/2=2.5</code>。</div></div>
 </div></div>
-<div class="slide" data-page="6"><div class="slide-inner markable"><h1>运算符速览</h1>
+<div class="slide" data-page="6"><div class="slide-inner markable"><h1>运算符速览</h1><div class="lead-line">常用运算符一页查完，注意整数除法和短路</div>
 <p>运算符是告诉计算机"做什么运算"的符号。C# 运算符种类很多，这一页把它们一次性过一遍——写脚本常用的都在这儿，记不住细节就回来看这张"速查页"。</p>
 
 <div class="card"><p>💡 运算符有<strong>优先级</strong>，不确定就先加<strong>括号</strong>强制顺序（见页尾）。</p></div>
@@ -717,7 +721,7 @@ function copyImgName(btn){
   int r2 = (2 + 3) * 4;     // 20（括号优先）</code></pre></div>
 <button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ 记不住优先级怎么办？</button>
 <div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))"><strong>用括号！</strong>括号内的永远先算，加了括号代码也更清晰。<code>2 + 3 × 4</code> 不如 <code>2 + (3 × 4)</code> 一眼看得懂。考试可能让你背，写代码时用括号就行。</div></div></div></div>
-<div class="slide" data-page="7"><div class="slide-inner markable"><h1>分支结构 — if / switch</h1>
+<div class="slide" data-page="7"><div class="slide-inner markable"><h1>分支结构 — if / switch</h1><div class="lead-line">if 与 switch 让代码按条件走不同的路</div>
 
 <div class="ok-box"><span class="eico">💡</span> 程序不是一条直线走到黑：<strong>分支</strong>让代码根据条件走不同的路。Unity 里"敌人血量归零才销毁""按键才触发"都是分支。</div>
 
@@ -825,7 +829,7 @@ if (isOpen == true)  // ✅ == 是比较</code></pre>
 
 <button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ switch 里忘记写 break 会怎样？</button>
 <div class="fold-content"><p><strong>C# 直接编译报错。</strong>在 C/C++ 里漏写 break 会"穿透"到下一个 case（常常是 bug 来源）；但 C# 规定每个 case 必须以 <code>break</code>（或 <code>return</code>/<code>throw</code>）结束，<strong>漏写会直接编译不过</strong>。所以 C# 里 switch 比 C/C++ 更安全，但也别把它漏掉。</p></div></div></div>
-<div class="slide" data-page="8"><div class="slide-inner markable"><h1>循环结构 — for / while / foreach</h1>
+<div class="slide" data-page="8"><div class="slide-inner markable"><h1>循环结构 — for / while / foreach</h1><div class="lead-line">for、while、foreach 让一段代码重复执行</div>
 
 <div class="ok-box"><span class="eico">💡</span> 循环让一段代码<strong>反复执行</strong>：数数、遍历数组、重复生成物体都靠它。🏃 就像操场跑圈，跑满了才停。本门课的脚本里，重复做某件事几乎都离不开循环。</div>
 
@@ -952,7 +956,7 @@ foreach (int s in scores)   // 自动取每个元素
 
 <button class="fold-toggle qa" onclick="toggleFold(this)"><span class="arrow">▶</span> ❓ for 和 while 怎么选？</button>
 <div class="fold-content"><div class="ok-box" style="border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--bg-card))"><strong>看次数是否一开始就知道：</strong>循环次数一开始就清楚（比如数 10 次）→ 用 <code>for</code>；要看运行结果再决定是否继续（比如一直读到输入正确为止）→ 用 <code>while</code>。不确定时，for 的"三段式"把初始/条件/更新写在一起，最不容易漏。</div></div></div></div>
-<div class="slide" data-page="9"><div class="slide-inner markable"><h1>方法的定义与调用</h1>
+<div class="slide" data-page="9"><div class="slide-inner markable"><h1>方法的定义与调用</h1><div class="lead-line">把一段代码包成方法，起个名字随时调用</div>
 <div class="card">
 <p>先按下面的流程在 Unity 工程里<strong>新建一个脚本</strong>：</p>
 <ol>
@@ -1047,7 +1051,7 @@ foreach (int s in scores)   // 自动取每个元素
 <tr><td>无参无返</td><td><code>void 方法() { }</code></td><td><code>void Start()</code></td></tr>
 </table></div>
 <div class="ok-box"><span class="eico">💡</span> Unity 里 <code>Start()</code>、<code>Update()</code> 都是 <strong>Unity 帮你调用</strong>的方法（生命周期方法）；你自己写的方法，就在它们里面被调用。把重复逻辑抽成方法，代码更干净、更好改。</div></div></div>
-<div class="slide" data-page="10"><div class="slide-inner markable"><h1>Debug.Log 打印日志 — 你的调试眼睛</h1>
+<div class="slide" data-page="10"><div class="slide-inner markable"><h1>Debug.Log 打印日志 — 你的调试眼睛</h1><div class="lead-line">用 Debug.Log 把变量和进度打到控制台</div>
 <div class="card"><p>写 Unity 脚本时，想知道某个变量现在是多少、某段代码到底有没有执行，最常用的方法就是<strong>打印日志</strong>。</p><p>Unity 里用 <code>Debug.Log("内容")</code> 把信息打印到 <strong>控制台（Console）窗口</strong>——打开方式：菜单 <code>窗口（Window）→ 面板 → 控制台（Console）</code>。运行游戏后就能看到，它是排查问题最基本的手段。</p><img src="images/课件8/console窗口.png" alt="Unity 控制台窗口" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;display:block;margin:8px auto" onerror="imgMissing(this)"></div>
 <div class="card"><h3>基本写法</h3></div>
 <div class="prompt-box">
@@ -1083,7 +1087,7 @@ public class NewBehaviourScript : MonoBehaviour
         // 编译通过：语法完全正确
         Debug.Log(nums[5]);   // ❌ 运行时报错 IndexOutOfRangeException
     }
-}</code></pre></div><p>运行时控制台会弹出<strong>红色报错</strong>（IndexOutOfRangeException），还标了出错的那一行；<strong>双击这条红色报错</strong>，Unity 会自动把你带到出错的代码行。这就是 Debug.Log 和报错日志帮你抓 bug 的方式。</p><img src="images/课件8/控制台报错.png" alt="控制台显示运行时红色报错日志" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;display:block;margin:8px auto" onerror="imgMissing(this)"></div></div></div><div class="slide" data-page="11"><div class="slide-inner markable"><h1>类与对象 — 脚本就是类</h1>
+}</code></pre></div><p>运行时控制台会弹出<strong>红色报错</strong>（IndexOutOfRangeException），还标了出错的那一行；<strong>双击这条红色报错</strong>，Unity 会自动把你带到出错的代码行。这就是 Debug.Log 和报错日志帮你抓 bug 的方式。</p><img src="images/课件8/控制台报错.png" alt="控制台显示运行时红色报错日志" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;display:block;margin:8px auto" onerror="imgMissing(this)"></div></div></div><div class="slide" data-page="11"><div class="slide-inner markable"><h1>类与对象 — 脚本就是类</h1><div class="lead-line">脚本就是一个类，对象是按这张图纸造出来的实例</div>
 <div class="card"><p>上一页我们把方法写进了 <code>NewBehaviourScript</code> 类里，这页正式认识它。</p>
 <p>在 Unity 里，你写的每个脚本都是<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">一个类</mark>：<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">类 = 蓝图</mark>（装数据和行为的模板），<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">对象 = 实例</mark>（按模板造出来的具体个体）。字段装数据（属性），方法装行为（能做什么）。</p></div>
 <div class="card"><h3>生活中的类比</h3></div>
@@ -1152,7 +1156,7 @@ Player p1 = new Player();  // Player 是你定义的"类型"
 </div>
 <div class="card"><p>普通 C# 里用 <code>new Player()</code> 创建实例；<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">Unity 里不用写 new</mark>——脚本挂到游戏对象上，Unity 自动帮你创建实例（所有脚本都继承 <code>MonoBehaviour</code>）。</p></div>
 <div class="ok-box"><span class="eico">⚠️</span> 坑：<code>MonoBehaviour</code> 脚本<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">不能 new</mark>（编译会报错），必须挂到物体上由 Unity 实例化。</div>
-</div></div><div class="slide" data-page="12"><div class="slide-inner markable"><h1>字段可见性 — public / private / SerializeField</h1>
+</div></div><div class="slide" data-page="12"><div class="slide-inner markable"><h1>字段可见性 — public / private / SerializeField</h1><div class="lead-line">public、private、SerializeField 三者怎么选</div>
 <div class="card"><p>定义在<strong>方法体外面</strong>的变量叫<strong>成员变量</strong>（也叫字段）。它属于整个脚本，脚本里所有方法都能用。</p></div>
 <div class="card"><h3>为什么要区分可见性？（封装）</h3><p>一句话：<strong>把数据藏起来，只通过你允许的方式访问</strong>。如果字段全是 <code>public</code>，外部代码能随意乱改，很容易写出 <code>s.hp = -5</code> 这种非法状态：</p></div>
 <div class="prompt-box">
@@ -1185,7 +1189,7 @@ public           int   Hp                   // 属性：外部只读，类内可
 // 外部只能读 Hp；要改只能调类内部方法（如受伤）→ 杜绝 hp = -5
 void TakeDamage(int d) { Hp -= d; }</code></pre>
 </div>
-<div class="ok-box"><span class="eico">💡</span> 大多数情况用 <code>[SerializeField]</code> 让私有字段在检查器显示就够用了；<strong>属性</strong>适合"读写要带逻辑 / 想限制访问"的场合（如血量、金币）。下节课写第一个脚本，检查器里看到的是带 <code>[SerializeField]</code> 的<strong>私有字段</strong>；属性本身不显示，它只是代码里受控访问的"保安"。</div></div></div><div class="slide" data-page="13"><div class="slide-inner markable"><h1>List 集合 — 管理多个对象</h1>
+<div class="ok-box"><span class="eico">💡</span> 大多数情况用 <code>[SerializeField]</code> 让私有字段在检查器显示就够用了；<strong>属性</strong>适合"读写要带逻辑 / 想限制访问"的场合（如血量、金币）。下节课写第一个脚本，检查器里看到的是带 <code>[SerializeField]</code> 的<strong>私有字段</strong>；属性本身不显示，它只是代码里受控访问的"保安"。</div></div></div><div class="slide" data-page="13"><div class="slide-inner markable"><h1>List 集合 — 管理多个对象</h1><div class="lead-line">List 就是会自动变长的数组，随时增删</div>
 <div class="card"><p>List = <mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">会自动变长的数组</mark>：创建后可以随时增删，长度自动跟着变。先引入：<code>using System.Collections.Generic;</code></p></div>
 <div class="card"><h3>为什么不直接用数组？</h3><p>普通数组长度<strong>固定</strong>（<code>new int[3]</code> 就只能装 3 个，想加第 4 个就得新建）；而 <strong>List 能动态增删</strong>，不知道要存多少个时最方便——比如敌人一波波生成、道具拾取不断变多。</p></div>
 <div class="prompt-box">
@@ -1225,7 +1229,7 @@ for (int i = 0; i < n; i++) {
 }</code></pre>
 </div>
 </div>
-<div class="ok-box"><span class="eico">💡</span> Unity 场景：管理一波波生成的敌人、拾取的道具——后面做 FPS 会频繁用到。</div></div></div><div class="slide" data-page="14"><div class="slide-inner markable"><h1>类型转换与枚举</h1>
+<div class="ok-box"><span class="eico">💡</span> Unity 场景：管理一波波生成的敌人、拾取的道具——后面做 FPS 会频繁用到。</div></div></div><div class="slide" data-page="14"><div class="slide-inner markable"><h1>类型转换与枚举</h1><div class="lead-line">隐式与强制类型转换，以及枚举的用法</div>
 <div class="card"><h3>类型转换 — 隐式（自动）</h3><p><strong>小范围 → 大范围</strong>，编译器自动完成，安全：整数可以自动变小数，反过来不行。</p></div>
 <div class="prompt-box">
 <div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_80395001',this)">复制</button></div>
@@ -1306,7 +1310,7 @@ switch (state)
 <div class="ok-box"><span class="eico">💡</span> 枚举字段在 Unity 的 <strong>检查器（Inspector）里会显示成下拉框</strong>——<code>public GameState state;</code> 或加 <code>[SerializeField]</code> 后，你不用记数字，直接在面板里点选状态。</div>
 <img src="images/课件8/inspector枚举下拉框.png" alt="检查器中枚举字段显示成下拉框" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;display:block;margin:8px auto" onerror="imgMissing(this)">
 <div class="ok-box"><span class="eico">💡</span> 后面做「游戏管理器」时，会用枚举管游戏状态；解析 UI 输入时优先用 <code>TryParse</code> 防止崩溃。</div></div></div><div class="slide" data-page="15"><div class="slide-inner markable">
-<h1>课堂练习 — 九九乘法表</h1>
+<h1>课堂练习 — 九九乘法表</h1><div class="lead-line">嵌套 for 循环打印九九乘法表</div>
 <div class="ok-box">用 for 循环嵌套，输出 9×9 乘法表。先自己写，再对照。</div>
 <div class="ok-box"><span class="eico">💡</span> 打开网页顶部导航栏的「在线编辑器」，把代码粘进去即可运行（无需安装任何环境）。</div><div class="prompt-box">
 <div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4346044480',this)">复制</button></div>
@@ -1324,7 +1328,7 @@ class Program {
 </div><div class="ok-box"><span class="eico">💬</span> 验收标准：能正确输出下三角九九乘法表，并说清外层 i、内层 j 各控制什么。</div>
 </div></div>
 <div class="slide" data-page="16"><div class="slide-inner markable">
-<h1>课堂练习 — 求最大公约数</h1>
+<h1>课堂练习 — 求最大公约数</h1><div class="lead-line">用辗转相除法写一个求最大公约数的方法</div>
 <div class="ok-box">定义方法 <code>GCD(a, b)</code>，用辗转相除法（while）求两数最大公约数，并在 Main 中调用测试。</div>
 <div class="ok-box"><span class="eico">💡</span> 打开网页顶部导航栏的「在线编辑器」，把代码粘进去即可运行（无需安装任何环境）。</div><div class="prompt-box">
 <div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_4346043712',this)">复制</button></div>
@@ -1346,7 +1350,7 @@ class Program {
 </div><div class="ok-box"><span class="eico">📝</span> 参考思路：不断用 <code>a % b</code> 替换，直到 b 为 0，此时 a 就是最大公约数。</div>
 </div></div>
 <div class="slide" data-page="17"><div class="slide-inner markable">
-<h1>作业 — 控制台小程序</h1>
+<h1>作业 — 控制台小程序</h1><div class="lead-line">四道小题：求和、判等级、算平均，用上今天所有语法</div>
 <div class="card"><ol><li>用 for 和 while 分别计算 1 到 100 的和（对比两种写法）</li><li>输入一个成绩，用 if / else if 输出等级（A/B/C/D/F）</li><li>用 <code>List&lt;int&gt;</code> 存 5 个成绩，用 foreach 求平均值（体会 List 和 foreach）</li><li>选做：定义一个 <code>Player</code> 类（name、hp 字段 + Move 方法），在 Main 里 <code>new</code> 创建并调用</li></ol></div><div class="ok-box"><span class="eico">💡</span> 写不出代码时，可参考<a href="https://yubinpeng2020.github.io/csharp-course/" target="_blank" rel="noopener">《程序设计基础（C#）》课程网页</a>，也可以用 <strong>AI 辅助编程</strong> 帮你起步——下面是正确的使用姿势（参考《C# 课程》的 AI 用法）：</div>
 <div class="card"><h3>① 先用 AI 的正确态度：四步法</h3><ol><li><strong>先思考</strong> 💭：遇到问题自己分析、尝试解决（至少 5 分钟）</li><li><strong>再求助</strong> 🤝：带着自己的分析去问 AI，不是空手提问</li><li><strong>必须懂</strong> 🧠：拿到答案后要求 AI 解释，直到能自己复述</li><li><strong>自己写</strong> ✍️：关掉 AI，独立重写一遍，对比差异</li></ol><p>判断标准：能向老师讲清楚这段代码 = 真的会了。</p></div>
 <div class="card"><h3>② 怎么提问：提示词三要素</h3><p>差的提示词反复返工，好的提示词一次到位。记住 <strong>🎭 角色 + 🎯 任务 + 📋 输出约束</strong>：</p><table><tr><th>要素</th><th>含义</th><th>示例</th></tr><tr><td>🎭 角色</td><td>告诉 AI「你是谁」</td><td>「你是一位 C# 编程助教」</td></tr><tr><td>🎯 任务</td><td>告诉 AI「做什么」</td><td>「用 C# 实现：输入成绩用 if / else if 输出等级 A/B/C/D/F」</td></tr><tr><td>📋 输出约束</td><td>告诉 AI「输出什么格式」</td><td>「每行加注释，并说明判断逻辑」</td></tr></table><p>本课件作业可这样问：<code>&quot;你是一位 C# 编程助教。请用 C# 实现：输入一个成绩，用 if / else if 输出等级 A/B/C/D/F。要求：每行加注释，并说明判断逻辑。&quot;</code></p></div>

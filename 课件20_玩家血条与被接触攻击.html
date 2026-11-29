@@ -467,6 +467,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -549,7 +553,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 <div class="goal-grid"><div class="goal-card"><span class="goal-icon">➕</span><span class="goal-text">会建画布：右键 <strong>UI → 画布</strong>，认得出一起冒出来的<strong>事件系统</strong></span></div><div class="goal-card"><span class="goal-icon">🖼️</span><span class="goal-text">搞懂<strong>画布（Canvas）</strong>是什么，为什么 UI 不能直接摆在场景里</span></div><div class="goal-card"><span class="goal-icon">📐</span><span class="goal-text">设好<strong>画布缩放</strong>，换分辨率血条不变形、不跑出屏幕</span></div><div class="goal-card"><span class="goal-icon">🧭</span><span class="goal-text">看懂<strong>矩形变换</strong>与<strong>锚点</strong>，知道血条为什么贴左下角</span></div><div class="goal-card"><span class="goal-icon">🩸</span><span class="goal-text">搭出血条三段：<strong>半透明底板 + 红色填充 + 生命图标</strong></span></div><div class="goal-card"><span class="goal-icon">🎚️</span><span class="goal-text">明白血条长短只看一个数：<code>fillAmount</code>（0～1）</span></div><div class="goal-card"><span class="goal-icon">💥</span><span class="goal-text">给敌人写<strong>攻击脚本</strong>：够近 + 冷却好了，就<strong>播一下咬的动作</strong>、按<strong>攻击力</strong>咬掉玩家血量</span></div><div class="goal-card"><span class="goal-icon">📝</span><span class="goal-text">作业：血量数字 + 低血时整条血条闪烁</span></div></div>
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>添加画布 · 右键 UI → 画布</h1>
+<h1>添加画布 · 右键 UI → 画布</h1><div class="lead-line">先建一块画布，血条才有地方挂</div>
 <div class="card"><p>工程里现在<strong>一张画布都没有</strong>——前面做的全是 3D 物体。血条要贴在屏幕上，就得先有一块画布挂着它。这一页先把画布建出来、把名字定好，<strong>下一页再回头讲它到底是什么</strong>。</p></div>
 <div class="card"><h3>① 在层级窗口里右键</h3><p>在<strong>层级（Hierarchy）窗口</strong>的空白处点右键 → <strong>UI → 画布（Canvas）</strong>。</p><div class="step-img"><img src="images/课件20/血条1-右键创建画布.png" alt="层级窗口右键，菜单里选 UI → 画布" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>② 一次会多出两个对象</h3><ul><li><code>Canvas</code>：画布本体，血条要挂在它下面</li><li><code>EventSystem</code>：<strong>事件系统</strong>，Unity 顺手一起建的，管「鼠标点上去能不能命中 UI」。本课血条不点它，但<strong>别删</strong>——删了以后做按钮会点不动</li></ul><p><code>EventSystem</code> <strong>不在画布底下</strong>，它是场景里独立的一个对象，这是正常的，别把它拖进画布。</p><div class="step-img"><img src="images/课件20/血条2-画布与事件系统.png" alt="层级窗口里同时出现 Canvas 和 EventSystem 两个对象" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
@@ -560,7 +564,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 <div class="ok-box"><span class="eico">💡</span> 建完看不见东西是正常的：画布本身是透明的，此刻它还是个空底板，真正显示出来的是挂在它下面的子对象。<br>它的位置、大小这些设置<strong>先别动</strong>——下一页说它是干什么用的，再下一页专门讲怎么设。</div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>画布 · 游戏 UI 的底板</h1>
+<h1>画布 · 游戏 UI 的底板</h1><div class="lead-line">画布是 UI 的底板，它和 3D 物体不是一回事</div>
 <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:680px;margin:4px auto 14px;font-family:inherit" role="img" aria-label="左边是铺满整块屏幕的画布覆在3D场景画面之上，画布上挂着一个血条，标注为这节课要做的效果；右边层级窗口里画布 GameUI 下面挂着血条底板、血条填充、血条图标三个待建子对象">
 <rect x="1" y="1" width="678" height="328" rx="14" fill="var(--bg-input)" stroke="var(--border)"/>
 <text x="24" y="28" font-size="14" font-weight="700" fill="var(--accent2)">画布 = 屏幕上 UI 的底板</text>
@@ -593,7 +597,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 <div class="card"><h3>画布（Canvas）· 它到底是什么</h3><p>上一步右键建出来的 <code>GameUI</code>，就是<strong>画布（Canvas）</strong>。Unity 把「要显示在屏幕上的东西」统一画在<strong>一块专用的平面</strong>上，这块平面就是画布——它是 Unity 里所有 UI 的落脚点。</p><p>画布上的元素按层次一层层往上叠：底板在最下，红条盖在底板上，图标再盖上去。这一整块就是<strong>游戏 UI</strong>（用户界面）。</p><p>画布本身不提供任何内容，<strong>它的作用就是给这些元素当底板</strong>。</p></div><div class="card"><h3>画布上装的东西，和 3D 物体差在哪</h3><table><thead><tr><th>对比项</th><th>3D 物体（动物、房屋、玩家）</th><th>UI（血条）</th></tr></thead><tbody><tr><td><strong>在哪</strong></td><td>场景里有真实位置，相机一转就跟着变</td><td>屏幕上固定的位置，玩家怎么跑都不动</td></tr><tr><td><strong>会被挡住吗</strong></td><td>被墙、房子挡住就看不见</td><td>永远画在最上层，什么都挡不住</td></tr></tbody></table><p>血条这类东西，<strong>不属于 3D 世界，只属于屏幕</strong>——所以才必须挂到画布上，靠画布统一画出来。</p></div><img src="images/课件20/血条效果.gif" alt="血条挂在画布上：玩家跑动它不动，敌人咬一口红条就短一截" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><div class="card"><h3>三条必须记住的规则</h3><ul><li><strong>UI 元素必须是画布的子对象</strong>：不在画布底下的图像、文本，Unity 不会把它当 UI 画出来，建了也看不见</li><li><strong>画布只要一块</strong>：本课的血条、以后的准心、提示文字，全都挂在 <code>GameUI</code> 下面，不用每做一个界面就新建一块画布</li><li><strong>UI 的坐标是屏幕坐标</strong>：锚点定在屏幕哪个角，它就跟着哪个角走，跟玩家跑多远、转多少度没关系</li></ul></div><div class="ok-box"><span class="eico">💡</span> 一句话记法：<strong>3D 物体归场景管，UI 归画布管</strong>。以后遇到「UI 建不出来 / 建了看不见」，第一件事就是查它是不是画布的子对象。</div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>画布设置 · 缩放与渲染模式</h1>
+<h1>画布设置 · 缩放与渲染模式</h1><div class="lead-line">渲染模式与画布缩放器，顺手把游戏视图定成 1920×1080</div>
 <div class="card"><h3>画布身上有三个组件</h3><p>选中 <code>GameUI</code>，检查器里是三个组件：<strong>画布（Canvas）</strong>、<strong>画布缩放器（Canvas Scaler）</strong>、<strong>图形射线检测器（Graphic Raycaster）</strong>。本课只动前两个；第三个管鼠标点击，做按钮才用得上，先不用管。</p><div class="step-img third"><img src="images/课件20/血条6-画布组件.png" alt="选中 GameUI，检查器里三个组件：画布、画布缩放器、图形射线检测器" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>渲染模式：UI 画在哪儿</h3><p>上一页的对比表里说，UI <strong>永远画在最上层、什么都挡不住</strong>——其实这条<strong>不是绝对</strong>的，取决于<strong>渲染模式</strong>这一项怎么选。</p><table><thead><tr><th>渲染模式</th><th>什么意思</th><th>什么时候用</th></tr></thead><tbody><tr><td><strong>屏幕空间-覆盖</strong><br><span style="font-size:11px;color:var(--text-muted)">Screen Space - Overlay</span></td><td>直接画在屏幕最上层，跟相机没关系，也不会被任何 3D 物体挡住</td><td><strong>本课</strong>的血条、以后的准心和提示文字（默认值）</td></tr><tr><td><strong>屏幕空间-摄像机</strong><br><span style="font-size:11px;color:var(--text-muted)">Screen Space - Camera</span></td><td>画在指定相机前面，靠近相机的 3D 物体能挡住它</td><td>想让 UI 被场景里的东西遮挡时</td></tr><tr><td><strong>世界空间</strong><br><span style="font-size:11px;color:var(--text-muted)">World Space</span></td><td>UI 变成场景里的一个平面，有真实位置和朝向</td><td>敌人头顶血条、墙上的告示牌</td></tr></tbody></table><p>本课保持默认的<strong>屏幕空间-覆盖</strong>不动。选它之后，<strong>画布的位置和宽高根本不用管</strong>：在 Scene 里拖它、改那几个数字都不起作用，它永远铺满游戏视图（Game）。</p><div class="step-img"><img src="images/课件20/血条4-渲染模式.png" alt="选中 GameUI，画布组件的渲染模式是屏幕空间-覆盖" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>画布缩放器：换分辨率不变形</h3><p>这是本课最容易踩的坑：默认的「恒定像素大小」会让 UI 按<strong>像素</strong>算大小。1920×1080 上调好的血条，到了 1366×768 的笔记本上就占掉半屏，投到教室大屏又小得看不见。</p><ol><li><strong>UI 缩放模式（UI Scale Mode）</strong> 选 <strong>随屏幕大小缩放（Scale With Screen Size）</strong></li><li><strong>参考分辨率（Reference Resolution）</strong> 填 <code>1920</code> × <code>1080</code>——按这个尺寸摆，别的分辨率等比缩放</li><li><strong>屏幕匹配模式（Screen Match Mode）</strong> 选 <strong>匹配（Match）</strong>，Match 拉到 <code>0.5</code>（宽高各占一半权重）</li></ol><div class="step-img"><img src="images/课件20/血条7-画布缩放器.png" alt="画布缩放器：随屏幕大小缩放、参考分辨率 1920×1080、Match 0.5" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
@@ -601,7 +605,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 <div class="ok-box"><span class="eico">⚠️</span> 这一步<strong>只做一次、一辈子受用</strong>：整个工程的 UI 都按 1920×1080 摆，投影仪、笔记本、大屏都能正常显示。忘了设，以后每加一个界面都要在每台电脑上单独调一遍。</div>
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>血条骨架 · 建 PlayerHealth 空对象</h1>
+<h1>血条骨架 · 建 PlayerHealth 空对象</h1><div class="lead-line">血条由三样叠成，先建容它的空对象</div>
 <div class="card"><h3>这一页先把血条的骨架搭起来</h3><p>血条不是一个对象，是<strong>三样东西叠起来</strong>。这一页先把它们的落脚点建出来：在画布上建一个<strong>空对象</strong>，再给它加一个<strong>控制整组透明度的组件</strong>。</p><p>接下来两页先把它的位置摆好，再往后三页把三样东西一个个建出来装进去。<strong>为什么非得套个空对象，等三样都装完再回头说</strong>。位置也先不摆。</p></div>
 <div class="card"><h3>① 在画布上建空对象 PlayerHealth</h3><p>在层级（Hierarchy）窗口里选中 <code>GameUI</code>，右键 → <strong>创建空对象（Create Empty）</strong>，再把名字改成 <code>PlayerHealth</code>。</p><p><strong>一定要在画布上右键</strong>——这样它才是画布的子对象；在层级窗口最下面的空白处右键建，对象会跑到画布外面去，血条照样看不见。</p><div class="step-img"><img src="images/课件20/血条9-建PlayerHealth.png" alt="在 GameUI 上右键创建空对象，改名为 PlayerHealth" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>② 加画布组（Canvas Group）</h3><p>检查器底部点 <strong>添加组件（Add Component）</strong>，搜 <code>Canvas Group</code> 加上。它管这一整组 UI 的<strong>透明度 / 能不能点 / 挡不挡射线</strong>——一个 Alpha 就能让整条血条淡入淡出，课件21 血量归零就要用它淡出。</p><p>现在 <strong>Alpha 保持 1</strong>，先不用改。</p><div class="step-img"><img src="images/课件20/血条11-加CanvasGroup.png" alt="PlayerHealth 上添加 Canvas Group 组件，Alpha 为 1" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
@@ -610,7 +614,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 </div></div>
 
 <div class="slide" data-page="7"><div class="slide-inner markable">
-<h1>矩形变换 · 锚点与轴心</h1>
+<h1>矩形变换 · 锚点与轴心</h1><div class="lead-line">UI 元素用的是矩形变换，多出锚点和轴心</div>
 <div class="card"><h3>UI 元素身上没有 Transform，只有 Rect Transform</h3><p>3D 物体身上是<strong>变换（Transform）</strong>：位置、旋转、缩放三行。UI 元素身上是<strong>矩形变换（Rect Transform）</strong>——它多了三样东西：<strong>宽度 / 高度</strong>、<strong>锚点（Anchors）</strong>、<strong>轴心（Pivot）</strong>。</p><p>这一页先把后两样看明白：<strong>锚点</strong>决定贴哪边，<strong>轴心</strong>决定位置从哪儿量。</p></div>
 <div class="step-img half"><img src="images/课件20/血条22-RectTransform组件.png" alt="层级里选中画布 GameUI，检查器最上面是矩形变换（Rect Transform）组件，没有 3D 物体那三行变换" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div>
 <div class="card"><h3>锚点：这个元素「以父对象的哪个点为准」</h3><p>3D 物体的位置填的是<strong>世界坐标</strong>——一个点定死就完事。UI 不能这么干：血条要永远贴在屏幕左下，屏幕换成 4K、窗口拉宽拉窄，它还得在左下，写死的坐标一换分辨率就偏了。所以 Rect Transform 里的「位置（Pos X / Pos Y）」记的<strong>不是屏幕坐标</strong>，而是<strong>「离某个参考点多远」</strong>。</p><p>那个参考点就是<strong>锚点</strong>：它落在<strong>父对象</strong>身上（这一课就是画布 <code>GameUI</code>），可选 9 个点，也可以选成一条边。选<strong>左下</strong>，「位置 X / Y」就变成「离父对象左下角多远」；选<strong>居中</strong>，就变成「离中心多远」——位置这两个数字的意思，是锚点给的。</p><p><strong>锚点决定「贴着谁」，位置决定「离多远」</strong>。所以屏幕换成 4K，贴左下的血条还是贴左下，只是按比例往外挪一点——这就是血条永远待在角落的原因。</p></div>
@@ -667,7 +671,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 </svg>
 <div class="step-img half"><img src="images/课件20/血条24-轴心数值.png" alt="检查器里的矩形变换面板：Pivot 一行 X、Y 都是 0.5，说明轴心在元素正中" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><div class="ok-box">锚点和轴心定的是<strong>这两个数怎么算</strong>，还没说它们在面板上<strong>哪儿填</strong>。下一页把面板认全——最右边那一列的<strong>拉伸</strong>、左上角那个<strong>预设方块</strong>——再把 <code>PlayerHealth</code> 摆到左下角。</div></div></div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
-<h1>锚点预设 · 把血条摆到左下角</h1>
+<h1>锚点预设 · 把血条摆到左下角</h1><div class="lead-line">靠填数值，把血条摆到屏幕左下角</div>
 <div class="card"><p>上一页讲清了「位置」这两个数是怎么来的，但还没落到面板上。这一页就在检查器里把它们设上，一步步把 <code>PlayerHealth</code> 摆到屏幕左下角——<strong>不用在 Scene 里拖</strong>，全靠填数值。</p></div>
 <div class="card"><h3>拉伸（Stretch）：父对象多大它就多大</h3><p>同一个预设面板里，最右边还有一列<strong>拉伸</strong>预设（<mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">横向拉伸</mark> / <mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">纵向拉伸</mark> / <mark style="background:rgba(16,185,129,.16);color:#34d399;padding:1px 5px;border-radius:4px;font-weight:600">全屏拉伸</mark>）。选中之后，「位置」会变成 <strong>左（Left）/ 右（Right）/ 顶部（Top）/ 底部（Bottom）</strong> 四个偏移——四个都填 <code>0</code>，子元素就和父对象<strong>一模一样大</strong>。血条的底板、红条都用这个。</p></div>
 <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:680px;margin:14px auto 8px;font-family:inherit" role="img" aria-label="锚点选拉伸后，窗口变窄变宽，子元素四条边都跟着父对象贴住">
@@ -695,7 +699,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 </div></div>
 
 <div class="slide" data-page="9"><div class="slide-inner markable">
-<h1>血条底板 · BackgroundImage</h1>
+<h1>血条底板 · BackgroundImage</h1><div class="lead-line">半透明黑底，让红条在亮场景里也看得清</div>
 <div class="card"><p>底板就是一条<strong>半透明的黑条</strong>，作用只有一个：让红条在亮堂堂的白天场景里也看得清。</p></div>
 <div class="card"><h3>① 建一个 UI 图像</h3><p>选中 <code>PlayerHealth</code>，右键 → <strong>UI → 图像（Image）</strong>，改名 <code>BackgroundImage</code>。</p><p>用「UI → 图像」建出来的对象自带 <strong>矩形变换</strong> 和 <strong>图像（Image）</strong> 组件，不用自己加。</p><div class="step-img"><img src="images/课件20/血条12-建BackgroundImage.png" alt="在 PlayerHealth 上右键 UI → 图像，改名为 BackgroundImage" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>② 拉伸，铺满父对象</h3><p>点面板最右边的<strong>全屏拉伸</strong>，再把 <strong>左 / 右 / 顶部 / 底部</strong> 四个偏移都填 <code>0</code>。底板就和 <code>PlayerHealth</code> 一样大了。</p><div class="step-img"><img src="images/课件20/血条13-背景铺满.png" alt="BackgroundImage 锚点选全屏拉伸，四边偏移都是 0" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
@@ -703,7 +707,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 <div class="ok-box"><span class="eico">💡</span> <strong>底板可以不放图</strong>：Image 的源图像留空时会画一个纯色矩形，正好拿来当底板，不用满工程去找纯色图。<strong>红条不行</strong>——它要靠填充总数控制长度，必须有 sprite。</div>
 </div></div>
 <div class="slide" data-page="10"><div class="slide-inner markable">
-<h1>血条填充 · FillImageHealth</h1>
+<h1>血条填充 · FillImageHealth</h1><div class="lead-line">红条改成「已填充」，它的长度就是剩余血量</div>
 <div class="card"><p>这条红条是全场唯一会「变短」的东西——血量的多少，最后全落在它的<strong>填充总数（fillAmount）</strong>上。</p></div>
 <div class="card"><h3>① 再建一个 UI 图像</h3><p>还是在 <code>PlayerHealth</code> 上右键 → <strong>UI → 图像</strong>，改名 <code>FillImageHealth</code>。</p><div class="step-img"><img src="images/课件20/血条15-建FillImageHealth.png" alt="在 PlayerHealth 上再建一个 UI 图像，改名为 FillImageHealth" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>② 源图像：不能留空</h3><p>从项目窗口往 <strong>源图像（Source Image）</strong> 槽位拖一张 sprite 进来，用 <code>TEX_White_16x16.png</code> 这张 16×16 的纯白小图就行。它只是一块<strong>颜色载体</strong>，长什么样不重要，真正显示出来的是下面设的颜色。</p><div class="step-img third"><img src="images/课件20/血条15b-TEX白图.png" alt="项目窗口里的 TEX_White_16x16.png：一张 16×16 的纯白小图" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><p><strong>这里不能留空。</strong>图像没有源图像时，Unity 会退回「普通矩形」的绘制方式，<strong>「已填充」的填充方法、填充原点、填充总数全都不生效</strong>——红条永远是满的，血量掉了也不会缩短。（上一页的底板可以留空，是因为底板不需要填充。）</p><p>手边没有这张白图也不影响：新建 UI 图像时 Unity 自带的 <code>UISprite</code> 就能用，或者项目里随便一张 sprite 都行，颜色最后都靠「颜色」这一项决定。</p></div>
@@ -714,7 +718,7 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 <div class="step-img half"><img src="images/课件20/血条17b-填充0.5.png" alt="填充总数改成 0.5 后，红条只剩左边一半，右边露出底板" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div>
 </div></div>
 <div class="slide" data-page="11"><div class="slide-inner markable">
-<h1>生命图标 · HealthIcon</h1>
+<h1>生命图标 · HealthIcon</h1><div class="lead-line">心形图标压在血条左端，只为好看</div>
 <div class="card"><h3>① 第三个 UI 图像</h3><p>还是在 <code>PlayerHealth</code> 上右键 → <strong>UI → 图像</strong>，改名 <code>HealthIcon</code>。</p><div class="step-img half"><img src="images/课件20/血条18-建HealthIcon.png" alt="在 PlayerHealth 上建第三个 UI 图像，改名为 HealthIcon" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>② 源图像选心形图标</h3><p>源图像拖 <code>HUD_LifeBar_Icon.png</code>（心形图标）。没有图标就随便找一张也行，这一层只是为了好看。</p><div class="step-img"><img src="images/课件20/血条19-图标源图.png" alt="HealthIcon 的源图像设为心形图标" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>③ 勾上「保持长宽比」</h3><p>图像组件里把 <strong>保持长宽比（Preserve Aspect）</strong> 勾上。不勾的话，图标会跟着矩形宽高被拉成扁的或长的。</p><div class="step-img half"><img src="images/课件20/血条20-保持长宽比.png" alt="图像组件里勾选保持长宽比 Preserve Aspect" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
@@ -722,14 +726,14 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 <div class="ok-box"><span class="eico">💡</span> <strong>叠放顺序由层级里的上下顺序决定</strong>：同级子对象里，<strong>排在上面的先画、被压在下面；排在后面的后画、盖在最上面</strong>。我们是按「底板 → 红条 → 图标」的顺序建的，正好正确——别去拖层级顺序，底板一旦被拖到最后，整条血条就被它盖住了。</div>
 <div class="card"><h3>回头看：为什么非要多套一个空对象</h3><p>三样东西——半透明黑底板、红色填充、生命图标——<strong>要一起动、一起淡出</strong>。套在同一个空对象底下，以后调位置、调透明度，动这一个就够；三样各自散在画布上，改一次得改三处。</p><p>空对象自己不画任何东西，它就是这三样共用的<strong>把手</strong>。</p><p>这也是<strong>为什么不干脆用一张图当血条</strong>：血条要按比例缩短、要压在底板上、左边还要压一个图标，三件事分开做才简单，合在一张图里就改不动了。以后做蓝条、经验条、Boss 血条，都是这个三段式。</p></div></div></div>
 <div class="slide" data-page="12"><div class="slide-inner markable">
-<h1>摆放验收 · 让血条待在左下角</h1>
+<h1>摆放验收 · 让血条待在左下角</h1><div class="lead-line">四样东西的位置逐个对一遍，不用运行也能看</div>
 <div class="card"><h3>对一遍四样东西的位置</h3><table><thead><tr><th>对象</th><th>锚点</th><th>应该长什么样</th></tr></thead><tbody><tr><td><code>PlayerHealth</code></td><td>左下</td><td>整条血条离屏幕左边 50、下边 75</td></tr><tr><td><code>BackgroundImage</code></td><td>全屏拉伸 + 四边 0</td><td>和 PlayerHealth 一样大，半透明黑</td></tr><tr><td><code>FillImageHealth</code></td><td>全屏拉伸 + 四边 8</td><td>比底板小一圈的红色条</td></tr><tr><td><code>HealthIcon</code></td><td>左中</td><td>贴在血条左端，垂直居中</td></tr></tbody></table><div class="step-img"><img src="images/课件20/血条21-摆放完成.png" alt="三个子元素摆好后，2D 视图里血条的样子" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>不用运行也能看见</h3><p>切到 <strong>游戏视图（Game）</strong>（不用点播放），血条就已经在左下角了——UI 是直接画在屏幕上的，跟有没有运行无关。运行之后按 <strong>WASD</strong> 跑一圈、转个身：<strong>血条一动不动</strong>，这才对。</p><div class="step-img"><img src="images/课件20/血条26-血条不随移动.gif" alt="运行后人物在场景里移动，血条始终留在左下角" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>再验一次缩放</h3><p>游戏视图（Game）左上角把分辨率从 <code>1920×1080</code> 依次换成 <code>1366×768</code>、<code>自由比例（Free Aspect）</code> 各看一遍：血条的<strong>相对位置和比例不变</strong>。这就是「画布设置」那一页画布缩放器干的活——没设它的话，小窗口里血条会顶到屏幕外去。</p><div class="step-img"><img src="images/课件20/血条27-换分辨率不变形.png" alt="分辨率换成 1366×768 后，血条仍在左下角、比例不变" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="ok-box"><span class="eico">💡</span> 血条大小不合适、位置偏了，<strong>不要改三个子对象</strong>，改 <code>PlayerHealth</code> 一个的宽度和位置就行——底板和红条是拉伸的，会跟着一起变。这就是套一层父对象的好处。</div>
 </div></div>
 <div class="slide" data-page="13"><div class="slide-inner markable">
-<h1>血条原理 · 只改一个 fillAmount</h1>
+<h1>血条原理 · 只改一个 fillAmount</h1><div class="lead-line">血量只落在 fillAmount 一个数上，改它血条就变</div>
 <div class="card"><p>血条摆好了，可它一直是满的——因为还没有东西能让它变短。这一页把玩家这一侧的管血脚本建起来：<strong>血量存在哪、血条又怎么跟着变</strong>，全在这一个文件里。先建好挂上，再回头看它整段长什么样。</p></div>
 <div class="card"><h3>① 先建脚本，挂到 Player 身上</h3><p>在项目窗口右键 → <strong>创建（Create）→ C# 脚本</strong>，命名 <code>HealthChange</code>（大小写要和类名一致），再把它<strong>拖到层级里的 Player 上</strong>。挂好之后，检查器里就会出现这个脚本的组件和它那几个字段——下面要讲的代码就装在这个文件里。</p><div class="step-img"><img src="images/课件20/玩家1-挂HealthChange.png" alt="HealthChange 脚本挂在 Player 对象上" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>先看全貌：整段脚本长这样</h3><p>这一课的脚本只有一个文件 <code>HealthChange.cs</code>，全部内容就是下面这段。不用逐行读懂，先认个脸熟——后面几页都是围着它转的。</p><div class="prompt-box">
@@ -798,7 +802,7 @@ public class HealthChange : MonoBehaviour
 <div class="ok-box"><span class="eico">⚠️</span> 分母一定是<strong>满血 <code>MaxHealth</code></strong>，不是当前血量。写成 <code>CurrentHealth / CurrentHealth</code> 永远是 1，血条永远满格——这个错很难一眼看出来，因为画面「看起来很正常」。</div>
 </div></div>
 <div class="slide" data-page="14"><div class="slide-inner markable">
-<h1>敌人准备 · 碰撞体与 Player 标签</h1>
+<h1>敌人准备 · 碰撞体与 Player 标签</h1><div class="lead-line">让动物能咬人之前，先确认碰撞体和 Player 标签</div>
 <div class="card"><p>血条和扣血的脚本都齐了，可它还是满的——因为<strong>还没人真去扣</strong>。这一课让动物<strong>扑到你身边咬一口</strong>。动手之前先确认两样东西：</p><ul><li><strong>碰撞体（Collider）</strong>：动物的身子是「实心」的，玩家撞不进动物里，也不会和它叠在一起</li><li><strong>Player 标签（Tag）</strong>：下一页的代码要让动物<strong>自己找到玩家</strong>，靠的就是玩家身上这个标签</li></ul></div>
 <div class="card"><h3>① 六个动物的碰撞体早就有了</h3><p>不用新加——<strong>课件16</strong> 给动物建「空壳」的时候，就把 <strong>盒型碰撞体（Box Collider）</strong> 一起加上去了，六种动物（<code>NewCat</code>、<code>NewChiken</code>、<code>NewCow</code>、<code>NewElephent</code>、<code>NewLLama</code>、<code>NewPig</code>）全都有，边框也照着身子拖过。这一课只做<strong>确认</strong>。</p><ul><li><strong>确认</strong>：双击预制体进去，选中<strong>最外层那个空壳</strong>（跟 <code>AnimalRoam</code> 这些脚本同一层，不是它里面的模型），检查器里能看到<strong>盒型碰撞体</strong>，场景里那圈绿框裹着动物</li><li><strong>万一被删了</strong>：添加组件 → 盒型碰撞体（Box Collider），点「编辑碰撞体（Edit Collider）」把绿框拖到贴合——课件16 做过的动作</li></ul><div class="step-img"><img src="images/课件20/敌人1-盒型碰撞体.png" alt="六个动物预制体的空壳上都有盒型碰撞体，绿框裹住动物" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 <div class="card"><h3>② 千万别勾 Is Trigger</h3><p>盒型碰撞体上有一个 <strong>是触发器（Is Trigger）</strong> 勾选框，<strong>不要勾</strong>。</p><p>勾上之后这个碰撞体就不再「挡人」了：玩家会直接从动物身子里穿过去，两只叠在一起，看起来像动物根本没有实体。</p><p><strong>但它管不着掉血</strong>：这一课的伤害按<strong>距离</strong>算，不看碰撞——勾上照样会掉血，只是玩家能穿进动物身子里。别因为「反正还能咬」就去勾它。</p></div>
@@ -806,7 +810,7 @@ public class HealthChange : MonoBehaviour
 <div class="ok-box"><span class="eico">⚠️</span> <strong>预制体</strong>和<strong>场景</strong>是两个地方，改哪边结果不一样：<br>· <strong>双击预制体进去改</strong>（上面两步就是这么做的）：六个各改一次，场景里那几只、以及以后生成中心刷出来的，<strong>全都跟着变</strong>，不用管覆盖。<br>· <strong>在场景里点中某只动物改</strong>：那只是这一只的「覆盖（Overrides）」，预制体本身没动——要在检查器顶部点 <strong>覆盖（Overrides）→ 应用全部（Apply All）</strong> 才写回预制体。<br>· ③ 改的是场景里的 <code>Player</code>，它不是预制体，直接改就生效。</div>
 </div></div>
 <div class="slide" data-page="15"><div class="slide-inner markable">
-<h1>敌人攻击力 · EnemyData</h1>
+<h1>敌人攻击力 · EnemyData</h1><div class="lead-line">EnemyData：按距离判定，咬一口扣一次血</div>
 <div class="card"><p>血条搭好了、碰撞体也确认过了。动物现在会自己发现你、追到跟前停下（课件19 的 <code>AnimalGuard</code>），可它只是站着——<strong>既没有「咬」的动作，也不扣你的血</strong>（课件17 那套按 <code>F</code> 跟随，课件18 作业里已经连组件一起删掉了）。这一页把「咬」补上，先看清<strong>一次咬血到底是怎么发生的</strong>：<strong>判断</strong>是敌人自己做的，<strong>结算</strong>落在玩家身上。</p></div>
 <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:680px;margin:14px auto 8px;font-family:inherit" role="img" aria-label="左边俯视图：玩家在中心，虚线圆半径 2.2 米是判定圈，动物追到 2 米处停下、已经在圈内；右边四步流程：敌人每帧量一次水平距离，距离不超过 2.2 米且距上次咬超过 1 秒才继续，然后调用玩家的 TakeDamage，玩家扣血并让 fillAmount 变小、血条短一截">
 <rect x="1" y="1" width="678" height="338" rx="14" fill="var(--bg-input)" stroke="var(--border)"/>
@@ -896,7 +900,7 @@ public class EnemyData : MonoBehaviour
 <div class="card"><h3>④ 攻击范围为什么填 2.2</h3><p>课件19 的 <code>AnimalGuard</code> 追到「离你 2 米就停」，动物根本不会贴到你身上。所以攻击范围要<strong>略大于 2</strong>——填 <code>2.2</code>，动物停在那圈上就已经能咬到你了。</p><p>这也是大多数游戏的做法：判定用「范围」而不是「模型真的碰上」，看着像被咬到就够了。想让动物必须撞上来才掉血，把范围调到 <code>1.5</code> 以下即可——但那样只有你主动凑过去才会掉血。</p></div><div class="ok-box"><span class="eico">💡</span> 调难度只改这几个数：攻击力 20 + 间隔 2 秒 = 疼但慢；攻击力 5 + 间隔 0.5 秒 = 不疼但粘人。玩家脚本一个字都不用动。<br>本课玩家<strong>没有防御力</strong>，所以攻击力就是实际掉的血；以后要是加了护甲，扣血公式写在玩家的 <code>TakeDamage</code> 里，不用回头改敌人。</div>
 </div></div>
 <div class="slide" data-page="16"><div class="slide-inner markable">
-<h1>玩家扣血 · HealthChange</h1>
+<h1>玩家扣血 · HealthChange</h1><div class="lead-line">把红条拖进槽位，扣血这件事才真的连到血条上</div>
 <div class="card"><p>脚本在原理页已经建好、挂到 Player 上了（<strong>完整代码在「血条原理」那一页</strong>）。这一页把它接上血条、再逐段看清它在干什么——玩家这边只做三件事：<strong>开局满血、被咬时扣血、把血量画成血条</strong>。</p></div>
 
 <div class="card"><h3>① 把红条拖进「生命条填充图」槽位</h3><p>脚本挂上之后，检查器里多出一个 <strong>生命条填充图（Health Fill Image）</strong> 槽位。把层级里的 <code>FillImageHealth</code> <strong>拖到这个槽位</strong>——脚本就是靠这个引用找到红条的。</p><p>不拖会怎样：代码里有 <code>if (healthFillImage != null)</code> 挡着，所以不会报错，但<strong>血条一动不动</strong>——血在扣，只是没画出来。</p><div class="step-img"><img src="images/课件20/玩家2-拖入填充图.png" alt="把 FillImageHealth 拖到 HealthChange 的生命条填充图槽位" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
@@ -906,14 +910,14 @@ public class EnemyData : MonoBehaviour
 <div class="ok-box"><span class="eico">⚠️</span> 血一直不掉，按这个顺序查：① 敌人身上挂没挂 <code>EnemyData</code> ② <strong>攻击范围</strong>够不够——动物追到离你 2 米就停，范围要大于 2 ③ 玩家身上的标签是不是 <code>Player</code>（代码靠它找你） ④「生命条填充图」槽位有没有拖东西 ⑤ 红条的图像类型是不是<strong>已填充</strong>。</div>
 </div></div>
 <div class="slide" data-page="17"><div class="slide-inner markable">
-<h1>作业 · 血量数字与低血闪烁</h1>
+<h1>作业 · 血量数字与低血闪烁</h1><div class="lead-line">血条上加「当前 / 满血」数字，低于 30 开始闪</div>
 <img src="images/课件20/作业_血量数字与闪烁.gif" alt="做出来的效果：血条右端显示当前/满血，低于 30 时整条血条忽明忽暗" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>基本要求</h3><p>血条已经会掉了，但屏幕上只有一个「大概」——剩 30 还是 31，看不出来；血量见底也没有任何提醒。这次作业给血条加两样东西：</p><ul><li><strong>血量数字</strong>：血条右端显示「当前 / 满血」，扣血时跟着变</li><li><strong>低血闪烁</strong>：血量低于 30 时，整条血条开始忽明忽暗</li></ul></div>
 <div class="card"><h3>核心要求</h3><ul><li>选中 <code>PlayerHealth</code>，右键 → <strong>UI → 旧版 → 文本（Text）</strong>（新版 TextMeshPro 要先导入资源，本次不用）；建出来就挂在它下面，改名 <code>HealthText</code>——默认只叫 <code>Text</code>，再往后层级里就会攒出 <code>Text(1)</code>、<code>Text(2)</code>，拖槽位时容易拖错<div class="step-img"><img src="images/课件20/作业_新建旧版文本.png" alt="选中 PlayerHealth 右键，UI → 旧版 → 文本，改名 HealthText，它就在 PlayerHealth 下面" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li>锚点选 <strong>右中</strong>；宽度 <code>160</code>、高度 <code>36</code>，位置 <code>X = -100</code>、<code>Y = 0</code>；字号 <code>30</code>、颜色改成<strong>白色</strong>、水平对齐选<strong>右（Right）</strong>、垂直对齐选<strong>居中</strong>，文本内容先填 <code>100 / 100</code> 占位——锚点一旦选右中，<code>X</code> 的意思就变成「离血条右边缘多远」，<strong>填负数才是往血条里缩</strong>；这一格要缩 <code>8</code>（红条比血条右沿内缩的四边偏移）<code>+ 12</code>（给数字留一点余量，贴着最边不好看）<code>+ 80</code>（文本宽 160 的一半）<code>= 100</code>，数字就落在红条右端稍往里一点的位置；想更贴边就填 <code>-88</code>，再往里 <code>-110</code> 左右也行，照截图微调。字号取 <code>30</code> 是这 50 高的血条里「塞得下又不发虚」的下限；对齐选右，位数变少（<code>100 / 100</code> 变成 <code>8 / 100</code>）时数字从右边往左缩，不会飘出条外<div class="step-img"><img src="images/课件20/作业_文本锚点右中.png" alt="HealthText 锚点右中，宽160高36，位置X-100 Y0，字号30、白色、右对齐、垂直居中" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li>闪烁用 <code>PlayerHealth</code> 上<strong>已经加过的画布组</strong>改 <code>alpha</code>，不要去改每张图的颜色<div class="step-img half"><img src="images/课件20/作业_画布组Alpha.png" alt="PlayerHealth 上的画布组组件，闪烁改的是 Alpha 这一项" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li>闪烁要能<strong>自己停下来</strong>：血量回到 30 以上，Alpha 必须恢复成 1</li></ul></div>
 <div class="card"><h3>骨架之外，还要做三件事</h3><ul><li><strong>脚本挂在 <code>PlayerHealth</code> 上</strong>：它身上才有画布组，闪烁全靠这一组——挂到别的对象上，<code>Start</code> 里取到的画布组是空的，闪烁整段不生效</li><li><strong>两个槽位都要拖</strong>：<code>Player</code> 拖进 <code>health</code>，层级里的 <code>HealthText</code> 拖进 <code>healthText</code>，<code>低血阈值（Low Health）</code> 保持 <code>30</code>——<code>healthText</code> 漏了，<code>Update</code> 里写数字那一行会直接空引用</li><li><strong>取血量不用自己找</strong>：<code>MaxHealth</code> 和 <code>CurrentHealth</code> 都是 <code>public</code>，拖好槽位后 <code>health.CurrentHealth</code> 就能读到</li><li><strong>想让数字待在血条中间</strong>：锚点选<strong>居中</strong>、对齐也选<strong>居中</strong>、位置 <code>X</code> 填 <code>0</code>——比用负的 X 去凑更直观，改宽度也不会偏</li></ul><div class="step-img half"><img src="images/课件20/作业_HealthHUD槽位.png" alt="HealthHUD 组件上 Health 拖入 Player、Health Text 拖入 HealthText、Low Health 填 30" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 </div></div>
 <div class="slide" data-page="18"><div class="slide-inner markable">
-<h1>作业 · 骨架与三段怎么补</h1>
+<h1>作业 · 骨架与三段怎么补</h1><div class="lead-line">把 HealthHUD 里留的三个 TODO 补完</div>
 <div class="card"><h3>本次作业（必做）：补完三段 TODO</h3><p>新建 <code>HealthHUD.cs</code>，挂在 <code>PlayerHealth</code> 上。骨架如下，三处 <code>TODO</code> 自己写。</p></div>
 <div class="prompt-box">
 <div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c20_hw',this)">复制</button></div>

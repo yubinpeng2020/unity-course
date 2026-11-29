@@ -450,6 +450,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -551,7 +555,7 @@ function copyImgName(btn){
 
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>刚体（Rigidbody）</h1>
+<h1>刚体（Rigidbody）</h1><div class="lead-line">刚体让物体受重力掉下来，不再飘着</div>
 <img src="images/课件12/物体碰撞 --- 掉落.gif" alt="效果：几只小动物加上刚体后，从空中受重力掉落到地形上" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>先看效果：小动物为什么会自己掉下来？</h3>
 <p>看上面的动图：几只小动物从<strong>空中掉下来</strong>、稳稳落在地形上——我们并没有写"往下掉"的代码，它们却像现实里一样被<strong>重力</strong>拉了下去，落到地面还有碰撞效果，不会穿过去。</p>
@@ -577,7 +581,7 @@ function copyImgName(btn){
 <p>要解决"穿过去"的问题，还需要一个组件——<strong>碰撞体（Collider）</strong>：它负责<strong>检测碰撞、把物体挡在地上</strong>。下一节我们就讲碰撞体。</p></div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>碰撞体（Collider）</h1>
+<h1>碰撞体（Collider）</h1><div class="lead-line">光有刚体会穿模，还得加碰撞体才挡得住</div>
 <img src="images/课件12/物体碰撞 --- 掉落.gif" alt="效果：加上碰撞体后，小动物稳稳落在地形上（不穿模）" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>为什么要加碰撞体：让对象"撞得到、挡得住"</h3>
 <p>上一节我们看到：对象<strong>只有刚体、没有碰撞体</strong>时，会<strong>直接穿过地面</strong>（穿模）。<strong>碰撞体（Collider）</strong>就是来解决这个问题的——它负责<strong>检测物体之间的接触或碰撞</strong>：有了它，地面才能"挡住"下落的对象，物体之间也能互相<strong>撞到</strong>而不是穿过彼此。</p></div>
@@ -610,7 +614,7 @@ function copyImgName(btn){
 <p>原因是：这时人物身上只有<strong>碰撞体</strong>、还没有<strong>刚体</strong>。物理引擎要"挡住"一个能动的物体，得由<strong>刚体</strong>托管它；只挂碰撞体、又用代码直接挪坐标，是不会被挡住的。下一页我们就把<strong>刚体 + 碰撞体</strong>合起来——先讲物体之间怎么碰撞，再讲落地和跳跃。</p></div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>刚体 + 碰撞体 · 物体碰撞与落地</h1>
+<h1>刚体 + 碰撞体 · 物体碰撞与落地</h1><div class="lead-line">两个都有碰撞体，人物撞动物才撞不穿</div>
 
 <div class="card"><h3>物体之间的碰撞</h3>
 <p>给人物和动物都加上<strong>刚体 + 碰撞体</strong>，再用代码移动人物去撞动物——这次人物<strong>不会穿过去了</strong>：两个碰撞体碰到一起，物理引擎就把它们<strong>挡住</strong>（或互相反弹、推动）。这正是"两个都有碰撞体的物体之间的交互"。</p>
@@ -647,7 +651,7 @@ public class CollisionLogger : MonoBehaviour
 </ul>
 <p>它能干什么？最直接的用法就是<strong>判断"我是不是碰到地面了"</strong>——下一页做跳跃时，我们就靠它记住角色有没有站在地面上，避免在半空连跳。</p></div></div>
 </div><div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>刚体 + 碰撞体 · 实现跳跃</h1>
+<h1>刚体 + 碰撞体 · 实现跳跃</h1><div class="lead-line">先判断踩在地上，再决定这一下能不能跳</div>
 <div class="card"><h3>回顾课件11：键盘控制移动</h3>
 <p>在<strong>课件11</strong> 里，我们用 <code>Move3D</code> 脚本，靠 <code>Input.GetAxis</code> 读取键盘的 <strong>前后左右</strong> 输入，再用 <code>transform.Translate</code> 让角色移动。那时角色<strong>还没有刚体和碰撞体</strong>，"移动"只是单纯改坐标——<strong>没有重力、不会下落、也不会被挡住</strong>。</p>
 <img src="images/课件11/脚本 --- 运行 --- 升降控制.gif" alt="回顾课件11：用键盘控制角色前后左右移动、上下升降——当时还没有刚体和碰撞体" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
@@ -795,7 +799,7 @@ public class Move2D_Jump : MonoBehaviour
 <div class="ok-box"><span class="eico">💡</span> 跳跃的"上"和"下"都交给物理引擎——我们只在按空格那一瞬间给一个<strong>向上的冲量</strong>，其余由<strong>重力</strong>和<strong>地面的碰撞体</strong>完成。动手前记得：① 角色要有 <strong>Rigidbody + Collider</strong>、地面要有 <strong>Collider</strong>；② 把课件11 挂在角色上的旧移动脚本<strong>移除或取消勾选</strong>，免得两个脚本同时控制角色。</div>
 </div></div>
 <div class="slide" data-page="7"><div class="slide-inner markable">
-<h1>刚体 + 碰撞体 · 撞到东西会倒怎么办</h1>
+<h1>刚体 + 碰撞体 · 撞到东西会倒怎么办</h1><div class="lead-line">撞一下就倒？把刚体的旋转冻结掉</div>
 <div class="card"><h3>问题：撞到东西，人物会倒</h3>
 <p>用键盘操纵角色去撞动物、或者撞到别的物体——会发现角色<strong>被撞得东倒西歪</strong>，甚至直接"啪"地<strong>倒在地上</strong>，再也站不起来。</p>
 <img src="images/课件12/人物撞倒.gif" alt="问题：人物撞到别的物体后被撞倒、躺在地上" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
@@ -813,7 +817,7 @@ public class Move2D_Jump : MonoBehaviour
 </div>
 </div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
-<h1>作业 · 给角色加上物理真实感（落地 + 跳跃）</h1>
+<h1>作业 · 给角色加上物理真实感（落地 + 跳跃）</h1><div class="lead-line">给角色加上落地与跳跃，再做一个蓄力跳</div>
 <div class="card"><h3>基本要求</h3><ul>
 <li><strong>搭场景</strong>：一个地面（Plane，自带 Mesh Collider）+ 一个角色（Cube / Capsule），角色<strong>悬空</strong>摆放（离地一段距离）</li>
 <li><strong>加刚体</strong>：给角色加 <code>Rigidbody</code>，运行后角色受重力<strong>下落</strong>，并<strong>稳稳落在地面上</strong>（不穿模、不掉下去）</li>

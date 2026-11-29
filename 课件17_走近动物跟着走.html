@@ -471,6 +471,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -576,7 +580,7 @@ function copyImgName(btn){
 </div></div>
 
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>整体思路 · 走近按 F，动物跟着走</h1>
+<h1>整体思路 · 走近按 F，动物跟着走</h1><div class="lead-line">走近按 F，只有最近的那只跟过来</div>
 <div class="card"><h3>要造出来的场面</h3><p>草地上，动物各自溜达。你走到其中一只跟前<strong>按一下 <code>F</code></strong>——它转过身，跟上你；旁边<strong>更远的动物完全不理会</strong>。</p></div>
 <div class="card"><h3>原理：这件事其实是六步</h3><ol><li><strong>动物平时一直在自己巡逻</strong>，同时它随时知道「自己离玩家还有多远」。</li><li><strong>你走到某只动物跟前，按下 <code>F</code></strong>。</li><li><strong>游戏把场上的动物逐个比一遍距离</strong>，挑出离你<strong>最近</strong>的那一只；太远的就当没按，不理你。</li><li><strong>被选中的那一只切换成「跟随」</strong>，跟在你身后。</li><li><strong>你再按一次 <code>F</code></strong>。</li><li><strong>它切回「巡逻」，继续自己走</strong>。</li></ol></div>
 <div class="card"><h3>六步各落在哪个脚本</h3><p>四列依次是：<strong>谁在做</strong> → <strong>这一步干什么</strong> → <strong>交给哪个脚本</strong> → <strong>用的是哪句方法、这句方法干什么</strong>。</p>
@@ -649,7 +653,7 @@ function copyImgName(btn){
 <div class="ok-box"><span class="eico">📌</span> <strong>动手顺序</strong>：前一块没做通，后一块一定跑不起来——<strong>量距离</strong>有了，<strong>点名</strong>才有得比；点名叫到谁，才谈得上让它<strong>跟到身后</strong>。</div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>准备 · 脚本分工：两个新建、一个修改</h1>
+<h1>准备 · 脚本分工：两个新建、一个修改</h1><div class="lead-line">三个脚本：两个新建、一个修改，各挂在哪</div>
 <div class="card"><h3>三个脚本，各就各位</h3>
 <table>
 <tr><th>脚本</th><th>新建 / 修改</th><th>挂在哪</th><th>本课拿它干什么</th></tr>
@@ -663,7 +667,7 @@ function copyImgName(btn){
 <div class="ok-box"><span class="eico">⚠️</span> 挂错了会这样：<code>AnimalFollow</code> 只挂给场景里的一只 → <strong>只有它会跟着你</strong>，其余动物不动；<code>PlayerCall</code> 挂到动物身上 → <strong>每只动物各听一次按键</strong>，按一下全跟着你；同一个脚本建出两个同名文件 → 控制台报「<strong>已存在同名类型</strong>」，整个工程都编译不过。</div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>步骤 ① · 动物算出离玩家多远</h1>
+<h1>步骤 ① · 动物算出离玩家多远</h1><div class="lead-line">第一步先让动物找到玩家，量出距离</div>
 <div class="card"><h3><span class="tag-new">新建</span>AnimalFollow.cs：先只写「找玩家 + 量距离」</h3><p>脚本已经在「准备 · 脚本分工」里建好、挂到动物<strong>预制体</strong>了；这一步只写代码——先让它干一件事：<strong>找到玩家、量出距离</strong>。跟着走的活儿，等这一步跑通了再往里补。</p></div>
 <div class="card"><h3>还要给玩家贴个标签</h3><p>脚本要跟的是「玩家」，可脚本怎么知道谁是玩家？靠<strong>标签（Tag）</strong>。选中 <code>Player</code> 对象，在检查器最上方把「标签（Tag）」设为 <code>Player</code>；贴好之后，场景里任何脚本都能凭<strong>这个标签名字</strong>把玩家找出来。</p><img src="images/课件17/设置Player标签.png" alt="设置 Player 标签" class="card-img" onclick="zoomQR(this)" style="cursor:pointer;max-width:100%;max-height:none;float:none;display:block;margin:14px auto 4px" onerror="imgMissing(this)"><p><strong>好处就在这儿：对象叫什么都行，标签说了算。</strong>这只角色叫「小美」、叫 <code>Hero</code>、甚至叫 <code>Cube</code> 都无所谓——脚本认的是<strong>标签</strong>，只要标签是 <code>Player</code>，就把它当玩家。<strong>对象名是给人看的，标签才是给代码认的</strong>：换角色模型、改名字，脚本一行都不用动。</p><p>标签是什么、一个对象能有几个、新标签怎么建，<strong>课件14 的「标签（Tag）」</strong>都讲过；这里只借它把玩家认出来。</p></div>
 <div class="card"><h3>脚本分两步：找一次，每帧算</h3><p>代码拆成两个方法，<strong>各管一件事，别写混</strong>：</p><p><strong><code>Start()</code> —— 开局只跑一次</strong>：靠标签把玩家找出来存好。查找要满场景扫一遍，比较费，所以只做一次。</p><p><strong><code>Update()</code> —— 每帧都跑</strong>：拿存好的玩家位置，和动物自己的位置算一次距离、打印出来。位置一直在动，所以必须每帧重算，否则数字永远停在开局那一下。</p></div>
@@ -695,7 +699,7 @@ public class AnimalFollow : MonoBehaviour
 <div class="ok-box"><span class="eico">💡</span> 现在你往动物走近，控制台里这个数字会<strong>一路变小</strong>——因为它写在 <code>Update</code> 里，每帧重算一次。这个数字，就是接下来「<strong>多近才理我</strong>」那把尺子。</div>
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>步骤 ②③ · 按下 F，挑出最近的那只</h1>
+<h1>步骤 ②③ · 按下 F，挑出最近的那只</h1><div class="lead-line">按 F 时在所有动物里挑出离你最近的一只</div>
 <div class="card"><h3><span class="tag-new">新建</span>PlayerCall.cs：按下 F，挑一只</h3><p>脚本同样已经在「准备 · 脚本分工」里建好，挂在<strong>场景里的 <code>Player</code></strong> 上（不是动物、也不挂预制体）。这一步让它负责三件事：按下 <code>F</code> → 在所有动物里找<strong>离我最近</strong>的那一只 → 只叫它。</p></div>
 <svg class="flow-svg" viewBox="0 0 760 392" style="width:100%;height:auto;display:block;font-family:inherit;margin-top:14px" role="img" aria-label="示意图：玩家周围有四只动物，绿圈标出最近的一只，最外圈虚线表示 callDistance 三米的门槛">
 <rect x="1" y="1" width="758" height="390" rx="12" class="sv-bg"/>
@@ -784,7 +788,7 @@ public class PlayerCall : MonoBehaviour
 }</code></pre></div><div class="card"><h3>本页重点：<code>FindObjectsOfType</code> —— 一句话把场上的动物全点出来</h3><p>整段代码真正<strong>没见过</strong>的只有这一句，剩下的全是在围着它做判断：</p><p style="margin:12px 0 14px"><code style="font-size:15px">AnimalFollow[] animals = FindObjectsOfType&lt;AnimalFollow&gt;();</code></p><p><strong>拆开读，一句话四段：</strong></p><ul><li><code>FindObjectsOfType</code>：把当前场景从头到尾扫一遍，找<strong>一类</strong>东西。</li><li><code>&lt;AnimalFollow&gt;</code>：尖括号里填的是<strong>组件类型</strong>——「只要带这个组件的」。这一填就是筛子：没挂这个脚本的对象，一个都进不来。</li><li><code>AnimalFollow[]</code>：返回的是<strong>数组</strong>，不是一只。场上有几只带这个组件的动物，数组里就有几项。</li><li><code>animals</code>：把这一串装进变量，下一步用 <code>foreach</code> 挨个比距离。</li></ul><p><strong>最容易误解的一点：拿到的是组件，不是动物。</strong>数组里每一项都是「某只动物<strong>身上</strong>的那个 <code>AnimalFollow</code>」。组件挂在哪只动物身上，它代表的就是哪只动物——所以能直接 <code>a.transform.position</code> 问出它站在哪，也能直接 <code>a.ToggleFollow()</code> 让它<strong>切换跟随模式</strong>。<strong>要它的位置、要它做事，都顺着这个组件走。</strong></p><p><strong>为什么不一个个拖引用？</strong>课件14 学的拖引用，一个槽只对一个对象：场上有几只动物，就得在检查器里拖几次，多一只、少一只都得回来改。这句反过来了——<strong>不用提前知道场上有谁</strong>，运行时自己去收，场上有几只就收几只。</p><table><tr><th>找法</th><th>认什么</th><th>一次拿到几个</th></tr><tr><td><code>GameObject.Find("Player")</code></td><td>对象<strong>名字</strong></td><td>一个（第一个撞上的）</td></tr><tr><td><code>FindGameObjectWithTag("Player")</code></td><td><strong>标签</strong></td><td>一个（第一个撞上的）</td></tr><tr><td><code>FindObjectsOfType&lt;AnimalFollow&gt;()</code></td><td><strong>组件类型</strong></td><td><strong>全部</strong></td></tr></table><p><strong>代价也要知道：它慢。</strong>它等于把整个场景翻一遍，场上东西越多越费。所以这句绝不能放在 <code>Update</code> 开头每帧跑——那等于每秒把场景翻 60 遍。</p><p style="font-size:13px;opacity:.72">较新的 Unity 版本（2022.2 之后）可能给一条<strong>黄色提示</strong>，说这个方法已经过时。那不是报错，程序照常跑；本课沿用课件14 的写法，先把事情跑通。</p></div><div class="card"><h3>代码讲解</h3><p>那一句之外，其余几行各管一件事：</p><ol><li><strong><code>GetKeyDown</code> 是「按下的那一瞬间」</strong>：<code>GetKey</code> 是按住不放、每帧都算，做「按一下就切换」必须用 <code>GetKeyDown</code>。</li><li><strong><code>if (!…) return;</code> 是提前退出</strong>：没按 F，这一帧立刻结束——那句很费的查找，就靠它保证一帧最多跑一次。</li><li><strong><code>min</code> 一开始等于 <code>callDistance</code></strong>：这就是「太远就不理」的门槛——比 3 米还远的话，<code>nearest</code> 会一直是 <code>null</code>。</li><li><strong>遍历时只留「更近的那一个」</strong>：<code>d &lt; min</code> 成立才更新，一圈走完，手里剩下的就是最近的一只。</li><li><strong><code>nearest != null</code> 不能省</strong>：周围一只动物都没有时，直接调 <code>ToggleFollow()</code> 会空引用报错。</li><li><strong><code>ToggleFollow()</code> 是动物那边的 <code>public</code> 方法</strong>：脚本之间就是这样「喊一声」的——玩家负责点名，动物自己切状态。</li></ol></div><div class="ok-box"><span class="eico">💡</span> <strong>引擎没有「帮我找最近的」这种 API。</strong><code>FindObjectsOfType</code> 只负责把候选全收下来；谁最近，得自己一只只量。课件14「让所有猫一起转圈」收下来就<strong>全叫</strong>——那次本来就要全场一起动；这一次收下来还得挑，最后只有一个会跟着你走。</div></div></div>
 
 <div class="slide" data-page="7"><div class="slide-inner markable">
-<h1>步骤 ④ · 让它跟过来</h1>
+<h1>步骤 ④ · 让它跟过来</h1><div class="lead-line">给跟随加一个开关，再补上「跟过去」那一条指令</div>
 <img src="images/课件17/动物跟到身后.gif" alt="动物跟到身后" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3><span class="tag-edit">修改</span>AnimalFollow.cs：补上「跟随」这一段</h3><p>打开前面那个 <code>AnimalFollow.cs</code>，在<strong>原文件里</strong>接着补：一个「<strong>是不是在跟随</strong>」的开关，和一条「<strong>跟到玩家那儿去</strong>」的指令——把下面整段盖进去就行，标了 <strong>①②③④⑤</strong> 的行是这页新加的。</p></div><svg class="flow-svg" viewBox="0 0 760 246" style="width:100%;height:auto;display:block;font-family:inherit;margin:14px 0 4px" role="img" aria-label="状态图：动物只有巡逻与跟随两种模式，按 F 在两者之间切换；跟随时由 AnimalFollow 指挥、AnimalRoam 停手">
 <rect x="1" y="1" width="758" height="244" rx="12" class="sv-bg"/>
@@ -871,7 +875,7 @@ public class AnimalFollow : MonoBehaviour
 }</code></pre></div><div class="card"><h3>代码讲解</h3><ol><li><strong>整段盖掉上一页那个脚本</strong>：和上一页比，标了 <strong>①②③④⑤</strong> 的行是这页新加的——上一页只量距离、把数字打出来，这一页才真的走起来。</li><li><strong>三样东西都在 <code>Start</code> 里取一次</strong>：导航代理、<code>AnimalRoam</code>、玩家位置都不会中途换，一次性拿好存起来。</li><li><strong><code>roam</code> 是同一只动物身上的「同事」</strong>：<code>GetComponent&lt;AnimalRoam&gt;()</code> 取的是<strong>自己身上</strong>的另一个脚本（课件14 讲过按组件类型取）。</li><li><strong><code>public void ToggleFollow()</code> 是给 <code>PlayerCall</code> 调用的</strong>：方法写成 <code>public</code>，别的脚本才喊得动；写成 <code>private</code>，对方根本看不见。</li><li><strong><code>isFollowing = !isFollowing</code> 是「开关」写法</strong>：一行完成「真变假、假变真」，按一次切换一次。</li><li><strong><code>roam.enabled = !isFollowing</code> 就是本课的坑</strong>：跟随时把「自由溜达」<strong>关掉</strong>，两个脚本才不会抢同一个目的地。</li><li><strong>目的地不是玩家本人，是「离玩家 2 米、靠我这一侧」的那个点</strong>：直接拿玩家位置当终点，动物就会一路朝你身上走，快到才刹车——代理速度 3.5、加速度 8，光刹车就要滑 <strong>0.77 米</strong>，最后稳稳压在你身上。<code>you + dir * followDistance</code> 把终点挪到圈的边上，它走到那儿就「到站」了。</li><li><strong>两个距离各管一件事，别合成一个数</strong>：<code>followDistance = 2</code> 是「<strong>我</strong>要离你 2 米」，管的是目的地画在哪个圈上；<code>stoppingDistance = 0.2</code> 是「离<strong>目的地</strong>还剩 0.2 米才算到」，管的是差多少就停。要是把 <code>stoppingDistance</code> 也设成 2，代理在离终点 2 米时就刹死——而终点本来就离你 2 米，等于离你 4 米就不走了。</li><li><strong>只量水平距离</strong>：先把两边的 <code>y</code> 都摁成 <code>0</code> 再算——上下坡、跳上台阶都不会影响「离你多远」的判断。不摁的话，动物站在高处会因为高度差被算成「还很远」，一路往你脚下钻。</li><li><strong><code>isStopped</code> 才是真刹车，<code>ResetPath()</code> 不是</strong>：清路只是「把这条路忘了」，速度还在，代理会按加速度再滑一段；<code>isStopped = true</code> 直接把速度归零、当场站住。它也是个开关——下次要它走，必须先 <code>false</code> 再 <code>SetDestination</code>，还是 <code>true</code> 时给新目的地它照样不动。</li><li><strong>为什么用 <code>SetDestination</code> 而不是 <code>transform.Translate</code></strong>：代理会自己绕开墙、贴着导航网格走，V1 那套「一直往前推」做不到。</li></ol></div><div class="ok-box"><span class="eico">💡</span> <strong>这页是实测改出来的</strong>：只写 <code>SetDestination(player.position)</code> 加 <code>stoppingDistance = 2</code>，动物<strong>还是会贴到身上</strong>。两个原因——① 目的地在玩家身上，它一开始就朝着你冲；② <code>ResetPath()</code> 不刹车，速度 3.5、加速度 8，松手还要滑 <strong>0.77 米</strong>。把目的地挪到「离你 2 米的圈上」、停下再 <code>isStopped = true</code> 摁住，才真的停得住。</div>
 </div></div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
-<h1>步骤 ⑤ · 把 ToggleFollow 写全两种状态</h1>
+<h1>步骤 ⑤ · 把 ToggleFollow 写全两种状态</h1><div class="lead-line">开关要两种状态都写，否则再按一次它不回去</div>
 <div class="card"><h3>现象：再按一次 F，它不回去</h3><p>第一次按 <code>F</code>，动物跟了过来。可<strong>再按一次 <code>F</code></strong>，它不回去：有的杵在原地不动，有的往巡逻点挪两米就停住，之后怎么按都只在「跟」和「不跟」之间空切。</p><p>还有一种更早露馅的样子：第一次跟随就<strong>边走边抽、来回甩头</strong>——它不知道该听谁的。</p></div>
 <svg class="flow-svg" viewBox="0 0 760 286" style="width:100%;height:auto;display:block;font-family:inherit;margin:14px 0 4px" role="img" aria-label="示意图：AnimalRoam 与 AnimalFollow 同时往同一个导航代理上写目标点，代理的目标点每帧被改写，于是走两步就掉头">
 <defs><marker id="ar17" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="sv-arrow"/></marker></defs>
@@ -978,7 +982,7 @@ public class AnimalFollow : MonoBehaviour
 <div class="ok-box"><span class="eico">➡️</span> 这一页只解决了「两个脚本抢目的地」和「<code>stoppingDistance</code> 没还回去」。可动物还是不动——它记着的目的地仍然是<strong>玩家</strong>，而且已经被判定「到了」。下一页解决这最后一步。</div>
 </div></div>
 <div class="slide" data-page="9"><div class="slide-inner markable">
-<h1>步骤 ⑥ · 叫 AnimalRoam 重新起步</h1>
+<h1>步骤 ⑥ · 叫 AnimalRoam 重新起步</h1><div class="lead-line">跟随结束后，还得有人喊巡逻脚本重新起步</div>
 <div class="card"><h3>还差一步：没人叫它起步</h3><p>上一步把 <code>AnimalRoam</code> 重新打开、<code>stoppingDistance</code> 也还回了 <code>0</code>，动物「能走了」——可它还是杵着不动：此刻代理记着的目的地仍然是<strong>玩家</strong>，而且已经被判定「到了」。而 <code>AnimalRoam</code> 只在「到了」的时候才去挑下一个点，<strong>它自己永远不会重新起步</strong>。</p></div>
 <div class="card"><h3><span class="tag-edit">修改</span>AnimalRoam.cs：补一个「叫醒」的方法</h3><p>在课件16 那个脚本<strong>最后</strong>补一个 <code>public</code> 方法 <code>RestartRoam()</code>，散开时由 <code>AnimalFollow</code> 叫它重新起步。整段可以直接复制、覆盖原文件，标了 <strong>③</strong> 的地方是这页新加的；课件16 那套「随机 + 定点」这里一并给全，上一课作业没做完的也能照着补齐。</p></div>
 <div class="prompt-box"><div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c17_restart',this)">复制</button></div><pre id="c17_restart"><code class="language-csharp">// AnimalRoam.cs —— 课件16 那个脚本的最终样子，再补一个「被人叫醒重新起步」
@@ -1049,7 +1053,7 @@ public class AnimalRoam : MonoBehaviour
 <div class="ok-box"><span class="eico">⚠️</span> 如果按了第二次 <code>F</code>，动物却<strong>站在原地不动</strong>，就是这两处漏了：① <code>stoppingDistance</code> 还留在 2 米——永远差一截，「到了没」判定不到；② 没人叫它重新起步。两处都补上，动物才会接着一站一站巡。</div>
 </div></div>
 <div class="slide" data-page="10"><div class="slide-inner markable">
-<h1>作业 · 走近 + 按 F，动物跟着走</h1>
+<h1>作业 · 走近 + 按 F，动物跟着走</h1><div class="lead-line">走近按 F 跟着走，再按一次散开</div>
 <img src="images/课件17/按F跟随.gif" alt="按F跟随" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>基本要求</h3><ul><li><strong>工程照「准备 · 脚本分工」那张表摆好</strong>：三个脚本各就各位、玩家贴好 <code>Player</code> 标签——这两件事前面都做过，这里不再重列</li><li>按 F <strong>跟着走</strong>、再按 F <strong>散开</strong>，两种状态都要能正常切换</li><li>只有<strong>最近的那一只</strong>响应，远处的动物不受影响</li></ul></div><div class="card"><h3>本次作业（必做）：挑最近的那一只</h3><p>把下面这几行自己敲一遍，别直接复制。注意 <code>transform.position</code> 直接就是<strong>玩家</strong>的位置——脚本挂在 <code>Player</code> 身上，不用再去找。</p></div><div class="prompt-box"><div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c17_hw',this)">复制</button></div><pre id="c17_hw"><code class="language-csharp">// PlayerCall.cs —— 挑出离玩家最近的那一只
 foreach (AnimalFollow a in animals)

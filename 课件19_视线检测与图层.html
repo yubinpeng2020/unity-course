@@ -465,6 +465,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -572,7 +576,7 @@ function copyImgName(btn){
 <div class="goal-grid"><div class="goal-card"><span class="goal-icon">🧱</span><span class="goal-text">导入小屋当遮挡、重烘导航网格，把生成中心和巡逻点挪进巷道</span></div><div class="goal-card"><span class="goal-icon">🧩</span><span class="goal-text">用「覆盖（Overrides）→ 应用全部」把巡逻点写回预制体，新刷的动物才走新路线</span></div><div class="goal-card"><span class="goal-icon">📜</span><span class="goal-text">先把 <code>AnimalGuard</code> 整份覆盖，再按新面板改三个距离</span></div><div class="goal-card"><span class="goal-icon">🔍</span><span class="goal-text">改完参数它还是「透视眼」，隔墙也追你</span></div><div class="goal-card"><span class="goal-icon">🗂️</span><span class="goal-text">确认房屋碰撞体，用图层把墙体归为 <code>Wall</code>；看懂<strong>碰撞矩阵</strong>管的是「谁和谁能撞」</span></div><div class="goal-card"><span class="goal-icon">👁️</span><span class="goal-text">学习 <code>Linecast</code> 的起点、终点、命中结果与图层过滤</span></div><div class="goal-card"><span class="goal-icon">🎯</span><span class="goal-text">把 <code>CanSeePlayer()</code> 接进 <code>AnimalGuard</code>，不再隔墙发现，遮挡后放弃</span></div><div class="goal-card"><span class="goal-icon">📐</span><span class="goal-text">作业：用 <code>Vector3.Angle</code> 加视野角，从背后接近不会被发现</span></div></div>
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
-<h1>加墙 · 从资源商店取建筑</h1>
+<h1>加墙 · 从资源商店取建筑</h1><div class="lead-line">要讲视线，先得有东西能挡视线：取一栋免费建筑</div>
 <div class="card"><p>场地一片空旷，敌人追你一览无余。要讲「视线」，得先有东西能挡视线——从资源商店取一栋免费的<strong>低多边形小屋</strong>（包里一栋房屋 + 一个木桶，共两个预制体），摆几栋就是现成的掩体。</p></div>
 <div class="card"><h3>① 添加至我的资源</h3><ul><li>浏览器打开资源链接：<a href="https://assetstore.u3d.cn/packages/3d/environments/fantasy/assetstore-package-20005819" target="_blank" rel="noopener">Lowpoly Baker's House - 低多边形面包师小屋</a>（直接打开详情页，不用再搜）</li><li>详情页点「<strong>免费获取（添加至我的资源）</strong>」——这一步只是把资源记到账号下，<strong>还没下载到电脑</strong></li><li>弹窗点「<strong>我已阅读并同意</strong>」，网页显示「<strong>添加至我的资源</strong>」</li><li>之后可在商店右上角「<strong>我的资源</strong>」里核对</li></ul></div>
 <div class="img-pair"><img src="images/课件19/加墙1-免费获取.png" alt="详情页点免费获取，添加到我的资源" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件19/加墙2-同意协议.png" alt="弹窗点我已阅读并同意" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"><img src="images/课件19/加墙3-已添加至我的资源.png" alt="网页显示添加至我的资源" class="card-img pair" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div>
@@ -581,23 +585,23 @@ function copyImgName(btn){
 <div class="ok-box">如果「我的资产」列表是空的：检查编辑器右上角登录的是不是同一个 Unity 中国账号——账号不一致就看不到资源。</div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
-<h1>摆房子 · 从预制体到巷道</h1>
+<h1>摆房子 · 从预制体到巷道</h1><div class="lead-line">把房子拖进场景，摆成一条巷道</div>
 <div class="card"><h3>③ 添加模型到场景中</h3><ol><li><strong>找到预制体</strong>：打开导入的资源文件夹，<code>Prefabs</code> 里只有两个——一栋<strong>房屋</strong>、一个<strong>木桶</strong>，没有单独的墙块，<strong>房子本身就是遮挡</strong>（木桶只是点缀，用不用都行）<div class="step-img"><img src="images/课件19/加墙6-预制体列表.png" alt="资源的 Prefabs 文件夹里只有房屋和木桶两个预制体" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li><strong>拖进场景</strong>：把房屋预制体拖进场景视图，层级（Hierarchy）窗口里会多出这个对象，用<strong>位置（Position）/ 旋转（Rotation）/ 缩放（Scale）</strong>摆到空地上<div class="step-img"><img src="images/课件19/加墙7-拖进场景.png" alt="把房屋预制体拖进场景，Hierarchy 里出现该对象" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li><strong>复制成巷道</strong>：选中它按 <strong>Ctrl + D</strong> 复制两三栋，前后错开留出过道——绕到屋后，敌人就看不见你<div class="step-img"><img src="images/课件19/加墙8-复制成巷道.png" alt="Ctrl+D 复制两三栋错开摆放，留出过道" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li></ol><p>别悬空、别互相穿插；拖太多项目会卡。</p></div>
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
-<h1>重烘 · 房子摆好了，地图还是旧的</h1>
+<h1>重烘 · 房子摆好了，地图还是旧的</h1><div class="lead-line">房子不会自动变成墙，导航网格要重烘</div>
 <div class="card"><h3>④ 重新烘焙导航网格（NavMesh）</h3><p><strong>房子不会自动变成「墙」</strong>：导航网格是课件16 烘焙出来的<strong>旧地图</strong>，房子脚下那块地在图上还标着「能走」——不重烘，敌人直接从屋里穿过去。所以加完房子还要走这三步：</p><ol><li><strong>勾上静态</strong>：选中房子（复制出来的几栋按住 <strong>Ctrl</strong> 一起选），在<strong>检查器（Inspector）</strong>顶部勾上「<strong>静态的（Static）</strong>」——烘焙只认静态物体，不勾等于白摆<div class="step-img"><img src="images/课件19/加墙9-勾选静态.png" alt="选中房子，检查器顶部勾上静态的" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li><strong>点烘焙</strong>：菜单<strong>窗口（Window）→ AI → 导航（过时）（Navigation (Obsolete)）</strong>，切到「<strong>烘焙（Bake）</strong>」页，点「<strong>烘焙（Bake）</strong>」——这一步会<strong>覆盖</strong>场景旁边那个 <code>NavMesh.asset</code>，旧地图就换成新的了（装 AI Navigation、代理半径那些，课件16 已经讲过一遍）<div class="step-img"><img src="images/课件19/加墙10-点烘焙.png" alt="导航（过时）窗口切到烘焙页，点烘焙" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li><strong>确认烘对了</strong>：Scene 视图里那片<strong>蓝色可走区域</strong>，在房子位置被<strong>挖空</strong>——房子成了地图上的一个「洞」，敌人只能绕着走<div class="step-img"><img src="images/课件19/加墙11-烘焙后挖空.png" alt="烘焙后蓝色可走区域在房子位置被挖空" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li></ol></div>
 <div class="ok-box"><span class="eico">⚠️</span> 以后只要场地变了（加房子、挪墙、加障碍），都得回来<strong>重烘一遍</strong>——这一步最容易忘，忘了敌人就穿墙。</div>
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
-<h1>布点 · 让动物在巷道里巡逻</h1>
+<h1>布点 · 让动物在巷道里巡逻</h1><div class="lead-line">生成中心和巡逻点各挪一次，让它们避开房子</div>
 <img src="images/课件19/加墙14-巷道巡逻.gif" alt="动物在房屋之间的巷道里巡逻" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><p>房子一摆，原来那套<strong>生成</strong>和<strong>巡逻</strong>全对不上号了：生成范围圈到了房子上，巡逻点落在了屋里。要改的其实只有<strong>位置</strong>——把这两样各挪一次；挪完还有一步最容易漏：把改动<strong>覆盖回预制体</strong>。</p></div>
 <div class="card"><h3>⑤ 生成中心与巡逻点，各挪一次</h3><ol><li><strong>生成中心</strong>：课件15 建的那个空对象 <code>SpawnCenter</code> 就是生成范围的圆心（它身上挂过图标，场景里能直接点中）。范围一旦压到房子，动物就可能生成在屋里、屋顶上——那儿没有可走的地面，导航代理找不到落脚点，一开局就卡死。把它拖到巷道空地上；还嫌大就回脚本把 <code>spawnRadius</code> 调小。<div class="step-img"><img src="images/课件19/加墙12-挪生成中心.png" alt="把 SpawnCenter 拖到巷道空地上，范围圆不再压房子" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li><li><strong>巡逻点</strong>：<code>Waypoints</code> 父对象下那几个空子物体，脚本按序号一个一个走过去。点落在房子里就<strong>不可达</strong>——代理会把它贴到最近的可走点，动物走到墙边就停住，看着像「不巡了」。把它们挨个拖进巷道，点与点之间别隔着房子。<div class="step-img"><img src="images/课件19/加墙13-巡逻点进巷道.png" alt="把巡逻点挨个拖进巷道，前后错开、路线不穿房子" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li></ol><p><strong>怎么算摆对</strong>：Scene 视图切俯视——生成范围那圈虚线圆只圈住空地和巷道；巡逻点 1→2→3 连起来的路线整段落在<strong>蓝色可走区域</strong>上，不穿房子。</p></div>
 <div class="ok-box"><span class="eico">💡</span> 挪生成中心和巡逻点都只是<strong>挪位置</strong>，不用再烘一次：导航网格只认房子这类静态物体，空对象不参与烘焙。</div>
 </div></div>
 <div class="slide" data-page="7"><div class="slide-inner markable">
-<h1>预制体 · 覆盖与重建</h1>
+<h1>预制体 · 覆盖与重建</h1><div class="lead-line">挪完还要覆盖回预制体，否则刷出来的还是老路线</div>
 <div class="card"><h3>⑥ 覆盖到预制体 · 应用全部</h3><ul><li><strong>为什么必须覆盖</strong>：动物是从<strong>预制体</strong>刷出来的，你在场景里挪的巡逻点只是<strong>这一只</strong>身上的副本——预制体里那份还是旧的。重新运行、生成中心再刷出来的动物，走的还是老路线</li><li><strong>怎么做</strong>：选中场景里改过的那只动物，在<strong>检查器（Inspector）</strong>顶部点「<strong>覆盖（Overrides）</strong>」→「<strong>应用全部（Apply All）</strong>」——改动写回预制体，六只动物（以及以后刷出来的）一起用上新巡逻点</li><li><strong>怎么确认</strong>：层级（Hierarchy）窗口里对象名右边的覆盖标记消失，检查器顶部的「覆盖」也不再显示改动条数</li></ul></div>
 <img src="images/课件19/加墙15-覆盖应用全部.png" alt="检查器顶部点覆盖，下拉菜单里选应用全部" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>⑦ 覆盖不管用？删掉预制体，重新存一个</h3><p>「应用全部」偶尔推不上去：明明点过了，跑起来动物还是走老路线，或者巡逻点位置乱了。这多半是预制体里的巡逻点结构和场景里对不上——最干脆的办法是<strong>把预制体整个换掉</strong>。</p><ol>
@@ -611,7 +615,7 @@ function copyImgName(btn){
 <div class="ok-box"><span class="eico">💡</span> 还有哪只停在墙边不动、或者一开局就生成在房顶上，说明对应的<strong>巡逻点</strong>或<strong>生成中心</strong>还没挪干净——回到「布点 · 让动物在巷道里巡逻」重新摆一次，再播放验收。</div>
 </div></div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
-<h1>换个脚本 · 整份覆盖 AnimalGuard</h1>
+<h1>换个脚本 · 整份覆盖 AnimalGuard</h1><div class="lead-line">整份覆盖 AnimalGuard，给它装上眼睛</div>
 <div class="card"><h3>先动脚本，再动参数</h3><p>这一课要给 <code>AnimalGuard</code> 装上「眼睛」：多一个图层名单字段、多一个 <code>CanSeePlayer()</code> 方法，还要删掉和「咬」有关的三样东西。改动太散，索性<strong>整份覆盖</strong>——下面这份就是本课从头用到尾的版本，标了 <strong>①②③④</strong> 的是本课新增。</p><p>课件18 作业里那三个和「咬」有关的字段（<code>attackDistance</code>、<code>attackInterval</code>、<code>timer</code>）这次整段删掉：咬下去得掉血才算真咬，那一半放到课件20 交给 <code>EnemyData</code> 做。从这一课起，<code>AnimalGuard</code> 只管<strong>发现 → 跳一下 → 追过去 → 停在 2 米</strong>。</p><p>不新建脚本：打开已有的 <code>AnimalGuard.cs</code>，<strong>全选删光、粘上、保存</strong>。</p></div>
 <div class="prompt-box"><div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c19_vision',this)">复制</button></div><pre id="c19_vision"><code class="language-csharp">// AnimalGuard.cs —— 课件19版：接入距离与视线检测
 // 完整脚本，可覆盖原文件；①②③④是本课新增
@@ -702,14 +706,14 @@ public class AnimalGuard : MonoBehaviour
 <div class="ok-box"><span class="eico">💡</span> 覆盖完<strong>先别运行</strong>：面板上的数还是上一课留下的，下一页按新表填一遍再跑。</div>
 </div></div>
 <div class="slide" data-page="9"><div class="slide-inner markable">
-<h1>改参数 · 发现 15、停下 2、放弃 20</h1>
+<h1>改参数 · 发现 15、停下 2、放弃 20</h1><div class="lead-line">照新面板填三个数：发现 15、停下 2、放弃 20</div>
 <div class="card"><h3>照新面板填三个数</h3><p>覆盖完脚本，面板上的数<strong>多半还是上一课留下的</strong>——Unity 换代码时，同名字段会保留旧值，所以「发现距离」可能还停在 <code>6</code>。选中动物预制体，在<strong>检查器（Inspector）</strong>的 <code>AnimalGuard</code> 里照下表填：</p><table><thead><tr><th>面板项</th><th>填</th><th>意思</th></tr></thead><tbody><tr><td><strong>发现距离（Sight Range）</strong></td><td><code>15</code></td><td>玩家进 15 米就发现</td></tr><tr><td><strong>停下距离（Chase Distance）</strong></td><td><code>2</code></td><td>追到离你 2 米就刹住</td></tr><tr><td><strong>放弃距离（Lose Range）</strong></td><td><code>20</code></td><td>跑出 20 米才放弃，中间留出缓冲</td></tr><tr><td><strong>图层名单（Obstacle Mask）</strong></td><td>先空着</td><td>等建好 <code>Wall</code> 再回来勾</td></tr></tbody></table><div class="step-img"><img src="images/课件19/设置发现与放弃距离.png" alt="在动物警戒脚本组件里把发现距离改为15、停下距离改为2、放弃距离改为20" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div><p>有几个动物预制体就逐个改一遍：只改场景里的那一只，生成中心刷出来的还是旧数。</p></div>
 <img src="images/课件19/敌人穿墙看见你.gif" alt="隔着房屋也能发现玩家，这就是透视眼" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>改完还是「透视眼」</h3><p>让玩家和动物分别站在房屋两侧，跑起来一看：只要水平距离不超过 15 米，动物照样发现你，就好像能隔着房屋看见一样。玩家躲到房屋后，只要还没跑出 20 米，它也不会放弃。</p><p>参数没填错，问题出在名单：<code>Obstacle Mask</code> 还空着，<code>CanSeePlayer()</code> 里那条射线<strong>什么都不会检测</strong>，一律当成「看得见」——等于还在只判距离。</p></div>
 <div class="ok-box"><span class="eico">💡</span> 想修掉这双「透视眼」，得先让引擎知道<strong>哪一类东西算遮挡</strong>。下一步：给房屋分图层。</div>
 </div></div>
 <div class="slide" data-page="10"><div class="slide-inner markable">
-<h1>图层（Layer）· 给碰撞体分类</h1>
+<h1>图层（Layer）· 给碰撞体分类</h1><div class="lead-line">把房屋单独分到 Wall 图层，用来过滤碰撞和射线</div>
 <div class="card"><h3>图层是什么</h3><p><strong>图层（Layer）</strong>是引擎用来给对象分类的一套规则。普通游戏里，可以先按「这是谁、它要参与什么玩法」把场景对象分组：</p>
 <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:680px;margin:14px auto 8px;font-family:inherit" role="img" aria-label="普通游戏场景中的玩家、怪物、NPC、花草树木和房屋围墙分别归入不同图层，并对应不同玩法规则">
 <rect x="1" y="1" width="678" height="298" rx="14" fill="var(--bg-input)" stroke="var(--border)"/>
@@ -776,7 +780,7 @@ public class AnimalGuard : MonoBehaviour
 <div class="ok-box"><span class="eico">💡</span> 到这一步 <code>Wall</code> 还只是个<strong>分类</strong>：碰撞矩阵里它和其他层保持默认打勾，玩家照样撞得到房子；但射线还不知道它的存在——脚本里那份 <code>Obstacle Mask</code> 仍然空着。下一节先讲射线怎么被墙挡住，再回到「勾上 Wall」那页把这一层勾进去，视线检测才真正生效。</div>
 </div></div>
 <div class="slide" data-page="11"><div class="slide-inner markable">
-<h1>射线 · 从起点打到终点</h1>
+<h1>射线 · 从起点打到终点</h1><div class="lead-line">用 Linecast 检查两点之间有没有墙</div>
 <div class="card"><h3>Linecast · 检查两点之间的线段</h3><p><code>Physics.Linecast</code> 从起点向终点检查一条<strong>有限长度的线段</strong>。只要线段碰到检测名单里的碰撞体，就返回 <code>true</code>；什么都没碰到，就返回 <code>false</code>。它不是无限长的直线，也不会因为模型看起来是一堵墙就自动生效。</p></div>
 <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:680px;margin:14px auto 8px;font-family:inherit" role="img" aria-label="从敌人到玩家的线段被墙截断，表示射线检测到墙体碰撞体">
 <rect x="1" y="1" width="678" height="218" rx="14" fill="var(--bg-input)" stroke="var(--border)"/>
@@ -841,7 +845,7 @@ if (blocked)
 <div class="card"><h3>确认：房屋必须有碰撞体</h3><p>射线检测的是 <strong>Collider</strong>，不是看得见的美术模型。以 <code>Baker_house</code> 为例，展开房屋层级，选中真正带 <code>Mesh Renderer</code> 的子对象，检查它的<strong>网格碰撞体（Mesh Collider）</strong>：</p><ul><li>组件已启用，<code>Mesh</code> 槽位已经引用房屋网格</li><li>是触发器（Is Trigger）不勾；固定不动的房屋不需要刚体（Rigidbody）</li><li>如果没有 Mesh Collider，就在这个模型子对象上添加，不要只加到空父物体上</li></ul><div class="step-img"><img src="images/课件19/检查房屋碰撞体.png" alt="选中房屋模型子对象，检查网格碰撞体组件和网格引用" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></div>
 </div></div>
 <div class="slide" data-page="12"><div class="slide-inner markable">
-<h1>勾上 Wall · 回头再看这段代码</h1>
+<h1>勾上 Wall · 回头再看这段代码</h1><div class="lead-line">把遮挡判断封成 CanSeePlayer()，接进发现与追击</div>
 <img src="images/课件19/敌人视线检测.gif" alt="接入视线检测后，躲到墙后敌人就放弃追击" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>把「有没有遮挡」变成「能不能看见」</h3><p>射线三件事都齐了，脚本就把它们封成一个 <code>CanSeePlayer()</code>：<strong>撞到 <code>Wall</code> 就返回 <code>false</code>，没撞到就返回 <code>true</code></strong>。它接在两处 AI 逻辑上：</p><ul><li><strong>第一次发现</strong>：进入 15 米，并且视线通畅，才进入警戒</li><li><strong>追击途中</strong>：跑出 20 米，或者视线被墙挡住，就放弃并恢复巡逻</li></ul></div>
 <div class="card"><h3>把 Wall 填进 obstacleMask</h3><ol><li>在<strong>项目（Project）</strong>窗口选中动物预制体；有几个动物预制体，就逐个检查，不能只改场景里的某一只</li><li>在 <code>AnimalGuard</code> 组件里找到 <code>Obstacle Mask</code></li><li>勾选 <code>Wall</code>，不要选「所有（Everything）」；保存预制体，让生成中心刷出的动物也带上这份设置<div class="step-img"><img src="images/课件19/设置obstacleMask.png" alt="动物预制体的 AnimalGuard 组件中勾选 Wall" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)"></div></li></ol></div>
@@ -850,7 +854,7 @@ if (blocked)
 
 </div></div>
 <div class="slide" data-page="13"><div class="slide-inner markable">
-<h1>作业 · 给敌人加视野角</h1>
+<h1>作业 · 给敌人加视野角</h1><div class="lead-line">给敌人加 120° 视野角，背后看不见你</div>
 <img src="images/课件19/作业_视野角.gif" alt="敌人只能发现正前方视野角内的玩家" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>基本要求</h3><p>沿用已经完成的 <code>AnimalGuard</code>：<code>Linecast</code> 能挡视线，<code>obstacleMask</code> 已配置，<code>AnimalFollow</code> 已经连组件一起删掉了。现在的敌人虽然会看遮挡，却仍然是<strong>360° 全向发现</strong>——从背后贴近也会被发现。</p><p>给它加上 <strong>120° 视野角</strong>：只有正前方左右各 60° 内的玩家才可能被发现；从背后接近，不应触发警戒。</p></div>
 <div class="card"><h3>核心要求</h3><ul><li>用 <code>Vector3.Angle</code> 计算敌人正前方与「敌人指向玩家」方向的夹角</li><li>120° 是<strong>整个视野角</strong>，判断时要用 <code>fieldOfView * 0.5f</code></li><li>第一次发现必须同时满足：<strong>距离够近 + 在视野角内 + 视线无遮挡</strong></li><li>已经警戒后，玩家跑出视野角也要放弃，并完整恢复巡逻，不能只把 <code>alerted</code> 改回 <code>false</code></li></ul></div>
