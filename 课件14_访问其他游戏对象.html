@@ -414,6 +414,10 @@ html.flat-mode,body.flat-mode{height:auto;overflow:visible}
 @media (prefers-reduced-motion:reduce){.eico,.goal-icon{animation:none!important}}
 @media print{.eico,.goal-icon{animation:none!important}}
 
+/* 每页导读：一句话说明这一段在讲什么 */
+.lead-line{margin:-10px 0 20px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-dim);border-radius:0 10px 10px 0;font-size:calc(var(--font-size) * 0.95);line-height:1.65;color:var(--text-muted)}
+.lead-line code{font-size:.92em}
+@media(max-width:768px){.lead-line{margin-bottom:14px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -516,11 +520,13 @@ function copyImgName(btn){
 </div></div>
 <div class="slide" data-page="3"><div class="slide-inner markable">
 <h1>访问其他对象</h1>
+<div class="lead-line">代码默认只认自己身上的组件；要操作别的对象，得先在代码里<strong>拿到它</strong></div>
 <div class="card"><p>前面取组件，取的都是<strong>自己</strong>身上的（<code>GetComponent</code>）或<strong>子物体</strong>身上的（<code>GetComponentInChildren</code>）。场景里还有"别的"对象——代码里要怎么把它们找出来？先看这个场景，一共三样东西：</p><ul><li><code>Player</code>：主角，也就是<strong>前面挂摄像机和移动脚本的那个游戏对象</strong>，能走能跳</li><li><code>Main Camera</code>：挂在 <strong>Player 下面</strong>（子对象，跟着人一起走）</li><li><code>Cat</code>：站在旁边的一只猫，和 Player <strong>没有任何层级关系</strong></li></ul><img src="images/课件14/角色与猫.png" alt="场景里的角色（Player）和站在它旁边的猫（Cat）" class="card-img" onclick="zoomQR(this)" style="cursor:pointer; max-width:100%; max-height:none; float:none; display:block; margin:14px auto 4px" onerror="imgMissing(this)"><p>接下来要让这只猫有反应：<strong>按 E 让猫转一圈、走近它猫会看向你、按 C 蹲下来看它</strong>。三件事看着不相干，其实都卡在同一个前提上。</p></div>
 <div class="card"><h3>共同要点：三个反应都先要"拿到对方"</h3><p>先别急着写代码。把三个反应摆在一起看，会发现它们差的其实是<strong>同一步</strong>——代码里要操作的东西，没有一个是脚本自己：</p><ul><li>让猫转一圈 → 得先拿到 <strong>Cat</strong></li><li>让猫看向你 → 猫身上的脚本得先拿到 <strong>Player</strong></li><li>蹲下来看猫 → 得先拿到 <strong>Main Camera</strong></li></ul><p>麻烦在于：代码<strong>默认只认自己</strong>——<code>GetComponent</code> 只能拿自己（或子物体）身上的组件，<strong>拿不到场景里别的对象</strong>。所以这三个反应都卡在同一个前提上：<strong>先在代码里拿到对方的引用（reference）</strong>。</p><p>而"拿到对方"的路不止一条，也<strong>没有哪一种能通吃</strong>——两个对象之间的关系不一样，能用的办法就不一样。下面三种写法，就分别对应三种不同的关系。</p></div>
 </div></div>
 <div class="slide" data-page="4"><div class="slide-inner markable">
 <h1>① 公共变量拖引用 · 让猫转一圈</h1>
+<div class="lead-line">最直接的一条路：声明 <code>public</code> 变量，把 Cat 拖进槽位，两个对象就接上了</div>
 <div class="card"><img src="images/课件14/让猫转一圈.gif" alt="效果：按 E 键，猫原地转一圈" class="card-img" onclick="zoomQR(this)" style="cursor:pointer; max-width:100%; max-height:none; float:none; display:block; margin:14px auto 4px" onerror="imgMissing(this)"><p>最直接的一种：声明一个 <code>public</code> 变量，把 <strong>Cat</strong> 从层级（Hierarchy）拖到脚本的槽位上，之后随手就能用。Player 和猫本来是两不相干的，这一拖就把它们"连"上了。</p><p>要注意一点：拖进去的是<strong>同一只 Cat</strong>，脚本收到的值却<strong>由槽位的类型决定</strong>：</p><ul><li>槽位写成 <code>Transform</code>，拿到的是 Cat 身上的 <strong>变换组件（Transform）</strong>（管位置、旋转、缩放）</li><li>槽位写成 <code>GameObject</code>，拿到的是 <strong>Cat 这个对象本身</strong></li></ul><img src="images/课件14/公共变量拖引用.png" alt="在检查器里把场景中的 Cat 拖到脚本的 cat 槽位上" class="card-img" onclick="zoomQR(this)" style="cursor:pointer; max-width:100%; max-height:none; float:none; display:block; margin:14px auto 4px" onerror="imgMissing(this)"></div>
 <div class="prompt-box">
 <div class="code-toolbar"><span class="code-lang">CSHARP</span><button class="copy-btn" onclick="copyCode('c_find_var',this)">复制</button></div>
@@ -543,6 +549,7 @@ public class PetCat : MonoBehaviour {
 </div></div>
 <div class="slide" data-page="5"><div class="slide-inner markable">
 <h1>② 按名字 / 标签查找对象 · 猫看向你</h1>
+<div class="lead-line">不用事先拖，代码自己按<strong>名字</strong>或<strong>标签</strong>在场景里把对象找出来</div>
 <div class="card"><p>猫想知道"玩家在哪"，可它看不到检查器（Inspector）。好在玩家的<strong>名字</strong>和<strong>标签</strong>是确定的，让猫自己去场景里找：</p><ul><li><code>GameObject.Find(&quot;Player&quot;)</code>：按<strong>对象名</strong>找，名字要完全一致</li><li><code>GameObject.FindWithTag(&quot;Player&quot;)</code>：按<strong>标签</strong>找，<code>Player</code> 是 Unity 内置标签，直接选就行</li></ul></div>
 <img src="images/课件14/猫看向你.gif" alt="效果：角色走近猫，猫转身看向角色" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="prompt-box">
@@ -572,6 +579,7 @@ public class CatBrain : MonoBehaviour {
 </div></div>
 <div class="slide" data-page="6"><div class="slide-inner markable">
 <h1>标签（Tag）</h1>
+<div class="lead-line">给对象贴一张分类牌；按标签找，换只动物也不用改代码</div>
 <div class="card"><p>标签就是贴在对象身上的<strong>"分类牌"</strong>。名字是<strong>唯一</strong>的——一个场景里不会有两个都叫 <code>Player</code> 的对象；标签却能让<strong>很多对象共用</strong>，比如一堆敌人都贴上 <code>Enemy</code>。所以按标签找，就是把<strong>"这一类"对象叫出来</strong>。另外注意：一个对象<strong>只能有一个标签</strong>。</p><p>Unity <strong>默认自带 7 个内置标签</strong>，新建项目就能直接用（它们不在 Tag Manager 里，是引擎自带的）：</p><table>
 <tr><th>内置标签</th><th>留给谁</th></tr>
 <tr><td><code>Untagged</code></td><td>没分类的对象——新建出来的对象默认就是它</td></tr>
@@ -589,6 +597,7 @@ public class CatBrain : MonoBehaviour {
 </div></div>
 <div class="slide" data-page="7"><div class="slide-inner markable">
 <h1>③ 按层级关系查找 · 蹲下来看它</h1>
+<div class="lead-line">顺着父子关系一路往下找，适合拿子物体身上的组件</div>
 <div class="card"><p>摄像机本来就挂在 Player 下面，从<strong>自己身上一层层往下找</strong>就行，不用满场景搜索。猫太矮，站着看不见它——蹲下来（把镜头往下挪）就看清了：</p><ul><li><code>transform.Find(&quot;Main Camera&quot;)</code>：找<strong>子对象</strong></li><li><code>transform.parent</code>：拿<strong>父对象</strong></li></ul></div>
 <img src="images/课件14/蹲下来看它.gif" alt="效果：按 C 键蹲下，镜头降低，看清脚边矮矮的猫" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="prompt-box">
@@ -625,6 +634,7 @@ public class SquatLook : MonoBehaviour {
 </div></div>
 <div class="slide" data-page="8"><div class="slide-inner markable">
 <h1>按组件类型查找 · 让所有猫一起转圈</h1>
+<div class="lead-line">不认名字也不认标签——身上有这种组件，就一起拿到</div>
 <div class="card"><p>前面三种找法，看的都是<strong>对象的名字或关系</strong>。还有一路完全不同——<strong>不看名字、也不看层级，只看身上挂了什么组件</strong>。</p><p>场景里现在有<strong>三只猫</strong>，每只身上都挂着同一个 <code>CatBrain</code> 脚本。① 里我们已经会让<strong>一只猫转圈</strong>了——靠的是把那只猫<strong>拖进引用</strong>；现在猫变成了<strong>三只</strong>，总不能拖三个引用、再写三遍名字，这时就该按组件类型找：</p><ul><li><code>FindObjectOfType&lt;T&gt;()</code>：<strong>第一个</strong>挂着 T 组件的对象</li><li><code>FindObjectsOfType&lt;T&gt;()</code>：<strong>所有</strong>挂着 T 组件的对象（返回一个数组）</li></ul></div>
 <img src="images/课件14/猫群一起转圈.gif" alt="效果：按 E，三只猫一起原地转一圈（演示时站在 3 米外）" class="card-img" onclick="zoomQR(this)" style="cursor:pointer" onerror="imgMissing(this)">
 <div class="card"><h3>先换脚本：PetCat → PetAllCats</h3><p>① 里招呼猫的脚本 <code>PetCat</code> 只面向<strong>一只猫</strong>——槽位里拖的就是那一只；它还和 <code>CatBrain</code> 抢同一只猫的旋转（见 ② 页的 ⚠️），本来也用不上了。这一页要一次招呼<strong>一群</strong>猫，所以在 <strong>Player</strong> 的检查器（Inspector）里先<strong>移除</strong>旧的 <code>PetCat</code>，再<strong>挂上</strong>新的 <code>PetAllCats</code>：它不用再拖猫的引用，改成按组件类型一次把场景里的猫全找出来（<strong>玩家不用找</strong>——脚本就挂在 Player 上）。</p><ol><li><strong>移除旧的</strong>：选中 Player，在检查器里找到 <code>PetCat</code> 组件，点它右上角的<strong>三个点（⋮）→ 移除组件（Remove Component）</strong></li><li><strong>挂上新的</strong>：把 <code>PetAllCats</code> 脚本从项目（Project）窗口拖到 <strong>Player</strong> 上，检查器里就会多出这个新组件</li></ol></div>
@@ -659,6 +669,7 @@ public class PetAllCats : MonoBehaviour {
 </div></div>
 <div class="slide" data-page="9"><div class="slide-inner markable">
 <h1>作业 · 靠近就转的猫群</h1>
+<div class="lead-line">用今天四招里的任意一种，让一圈猫在你靠近时转起来</div>
 <div class="card"><h3>基本要求</h3><ul>
 <li><strong>沿用场景</strong>：还是那个能走、能跳、能用鼠标转视角的 Player（<code>Character Controller</code> + <code>PlayerMove</code> + <code>PlayerRotate</code>）</li>
 <li><strong>做几只「会转圈的猫」</strong>：在层级（Hierarchy）里选中课件里那只猫，按 <code>Ctrl+D</code> 复制出 <strong>2~3 只</strong>，改名成 <code>Cat2</code>、<code>Cat3</code></li>
